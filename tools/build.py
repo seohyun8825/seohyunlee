@@ -6,7 +6,7 @@ import html
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
-CSS_V, JS_V = 13, 2
+CSS_V, JS_V = 14, 2
 
 ICON = {
     'arXiv': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
@@ -186,7 +186,7 @@ def page(title, desc, active, root, body):
 
 
 EXPERIENCE = '''<li class="tl-item card reveal">
-                  <span class="logo lg-size naver" aria-hidden="true">N</span>
+                  <img class="logo-img wordmark" src="/src/images/naver-cloud.png" alt="" width="138" height="44" />
                   <div class="tl-body">
                     <div class="tl-top"><b>NAVER Cloud<span class="now">Now</span></b><time>Nov 2026 &ndash; Present</time></div>
                     <p class="tl-role">Research Intern</p>
@@ -194,7 +194,7 @@ EXPERIENCE = '''<li class="tl-item card reveal">
                   </div>
                 </li>
                 <li class="tl-item card reveal">
-                  <img class="logo-img" src="/src/images/lg-emblem.png" alt="" width="44" height="44" />
+                  <img class="logo-img wordmark" src="/src/images/lg-ai-research.png" alt="" width="138" height="44" />
                   <div class="tl-body">
                     <div class="tl-top"><b>LG AI Research</b><time>Mar 2025 &ndash; Aug 2025</time></div>
                     <p class="tl-role">Intern, EXAONE-VL Post-Training Team</p>
@@ -202,7 +202,7 @@ EXPERIENCE = '''<li class="tl-item card reveal">
                   </div>
                 </li>
                 <li class="tl-item card reveal">
-                  <img class="logo-img" src="/src/images/lg-emblem.png" alt="" width="44" height="44" />
+                  <img class="logo-img wordmark" src="/src/images/lg-ai-research.png" alt="" width="138" height="44" />
                   <div class="tl-body">
                     <div class="tl-top"><b>LG AI Research</b><time>Jan 2025 &ndash; Mar 2025</time></div>
                     <p class="tl-role">Intern, Vision Lab, Deep Document Understanding Squad</p>

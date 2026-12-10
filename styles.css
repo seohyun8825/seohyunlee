@@ -158,7 +158,8 @@ button { font: inherit; color: inherit; }
 .logo.lg-size { width: 44px; height: 44px; border-radius: 9px; font-size: 15px; }
 .logo-img { flex: 0 0 auto; width: 44px; height: 44px; padding: 7px; border-radius: 9px; border: 1px solid var(--line); background: #fff; object-fit: contain; }
 .logo-img.seal { padding: 3px; }
-.logo.naver { background: #03c75a; }
+.logo-img.wordmark { width: 138px; padding: 8px 11px; }
+@media (max-width: 560px) { .tl-item:has(.wordmark) { flex-direction: column; gap: 11px; } .tl-item:has(.wordmark) .tl-body { width: 100%; } }
 
 /* ---------- About ---------- */
 .about-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 24px; align-items: start; }
