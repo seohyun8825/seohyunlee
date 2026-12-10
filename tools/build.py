@@ -6,7 +6,7 @@ import html
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
-CSS_V, JS_V = 9, 1
+CSS_V, JS_V = 10, 2
 
 ICON = {
     'arXiv': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
@@ -40,7 +40,7 @@ PUBS = [
          links=[('arXiv', 'arXiv', 'https://arxiv.org/abs/2603.24984'), ('Code', 'Code', 'https://github.com/mlvlab/MoE-GRPO'),
                 ('Paper', 'Paper', 'https://openaccess.thecvf.com/content/CVPR2026/html/Ko_MoE-GRPO_Optimizing_Mixture-of-Experts_via_Reinforcement_Learning_in_Vision-Language_Models_CVPR_2026_paper.html')]),
     dict(id='drsimon', name='DR.SIMON', rest='Domain-wise Rewrite for Segment-Informed Medical Oversight Network',
-         venue='MedAGI Workshop @ MICCAI 2025', group='pub', first=True, img='drsimon.png', tags=['Oral', 'Best Paper Award'],
+         venue='MedAGI Workshop @ MICCAI 2025', badge='MICCAI Workshop 2025', group='pub', first=True, img='drsimon.png', tags=['Oral', 'Best Paper Award'],
          authors='Seohyun Lee, Suhyun Choe, Jaeha Choi, Jin Won Lee',
          links=[('Paper', 'Paper', 'https://doi.org/10.1007/978-3-032-07845-2_10'), ('Code', 'Code', 'https://github.com/drsimon-rewrite/DR.SIMON'), ('Project', 'Project', 'https://drsimon-rewrite.github.io/')]),
     dict(id='odpg', name='ODPG', rest='Outfitting Diffusion with Pose-Guided Conditions',
@@ -81,7 +81,24 @@ def authors_html(p):
     return ', '.join(out)
 
 
-def pub_card(p, root, delay=0, compact=False, extra=''):
+VENUE_CLS = {'AAAI': 'aaai', 'NeurIPS': 'neurips', 'ECCV': 'eccv', 'CVPR': 'cvpr'}
+COLLAB = {
+    'Google Cloud AI': '<span class="collab-name" role="img" aria-label="Google"><span class="g-blue">G</span><span class="g-red">o</span><span class="g-gold">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span></span><span class="collab-name collab-charcoal"> Cloud AI</span>',
+    'Hanwha Vision': '<span class="collab-name collab-hanwha">Hanwha Vision</span>',
+}
+
+
+def badge(venue, group='pub'):
+    if group == 'review':
+        return '<span class="badge review">Under Review</span>'
+    if group == 'talk':
+        return f'<span class="badge talk">{venue}</span>'
+    name, _, year = venue.rpartition(' ')
+    cls = VENUE_CLS.get(name.split(' ')[0], '')
+    return f'<span class="badge {cls}">{name} <span>{year}</span></span>'.replace('badge "', 'badge"')
+
+
+def pub_card(p, root):
     imgs = p['img'] if isinstance(p['img'], list) else [p['img']]
     base = f'{root}src/images/publications/'
     alt = f"{p['name']} overview figure"
@@ -92,28 +109,23 @@ def pub_card(p, root, delay=0, compact=False, extra=''):
         inner = f'<img src="{base}{imgs[0]}" alt="{alt}" loading="lazy" />'
         slides = ''
     cls = 'pub-fig' + (' dark' if p.get('dark') else '')
-    vclass = {'review': 'venue review', 'talk': 'venue talk'}.get(p['group'], 'venue')
-    tags = f'<span class="{vclass}">{p["venue"]}</span>'
-    for t in p.get('tags', []):
-        tags += f'<span class="tag">{t}</span>'
+    venue = 'Under review' if p['group'] == 'review' else p['venue']
+    venue += ''.join(f' &middot; <em>{t}</em>' for t in p.get('tags', []))
     data_tags = ' '.join(filter(None, ['all', p['group'], 'first' if p['first'] else '']))
-    collab = f'\n              <p class="collab">In collaboration with <b>{p["collab"]}</b></p>' if p.get('collab') else ''
+    collab = f'\n              <p class="collab">In collaboration with {COLLAB[p["collab"]]}</p>' if p.get('collab') else ''
     links = ''.join(f'<a href="{html.escape(u)}" target="_blank" rel="noopener">{ICON[k]}{t}</a>' for k, t, u in p['links'])
-    links = f'\n              <div class="links">{links}</div>' if links and not compact else ''
-    if compact and p['links']:
-        k, t, u = p['links'][0]
-        links = f'\n              <div class="links">' + ''.join(f'<a href="{html.escape(u)}" target="_blank" rel="noopener">{ICON[k]}{t}</a>' for k, t, u in p['links'][:3]) + '</div>'
-    return f'''          <li class="pub card reveal{extra}" id="{p['id']}" data-tags="{data_tags}" style="--d:{delay:.2f}s">
-            <button class="{cls}" type="button" data-zoom{slides} data-caption="{html.escape(p['name'])}: {html.escape(p['rest'])}" aria-label="Enlarge figure: {html.escape(p['name'])}">
-              {inner}
-              <span class="zoom">{ICON['zoom']}</span>
-            </button>
-            <div class="pub-body">
-              <div class="pub-tags">{tags}</div>
-              <h3><span class="name">{html.escape(p['name'])}</span>: {html.escape(p['rest'])}</h3>
-              <p class="authors">{authors_html(p)}</p>{collab}{links}
+    links = f'\n              <div class="links">{links}</div>' if links else ''
+    return f"""          <li class="pub reveal" id="{p['id']}" data-tags="{data_tags}">
+            <div class="pub-visual">
+              {badge(p.get('badge', p['venue']), p['group'])}
+              <button class="{cls}" type="button" data-zoom{slides} data-caption="{html.escape(p['name'])}: {html.escape(p['rest'])}" aria-label="Enlarge figure: {html.escape(p['name'])}">{inner}</button>
             </div>
-          </li>'''
+            <div class="pub-body">
+              <h3>{html.escape(p['name'])}: {html.escape(p['rest'])}</h3>
+              <p class="authors">{authors_html(p)}</p>
+              <p class="venue-line">{venue}</p>{collab}{links}
+            </div>
+          </li>"""
 
 
 SOCIALS = '''<a class="icon-btn" href="mailto:seohyunlee@kaist.ac.kr" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
@@ -146,17 +158,14 @@ def page(title, desc, active, root, body):
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.seohyunleee.com/" />
     <meta property="og:image" content="https://www.seohyunleee.com/src/images/avatar.jpg" />
-    <meta name="theme-color" content="#07080e" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/png" href="{root}src/images/favicon.png?v=2" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="{root}styles.css?v={CSS_V}" />
   </head>
   <body>
-    <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
-    <canvas id="bg" aria-hidden="true"></canvas>
-
     <header class="site-header">
       <nav class="nav" aria-label="Primary">
         <a class="brand" href="/"><img src="{root}src/images/favicon.png?v=2" alt="" width="30" height="30" /><span>Seohyun Lee</span></a>
@@ -191,7 +200,7 @@ EXPERIENCE = '''<li class="tl-item card reveal">
                     <p class="tl-desc">Advised by <a class="prose-link" href="https://taeoh-kim.github.io/" target="_blank" rel="noopener">Taeoh Kim</a>.</p>
                   </div>
                 </li>
-                <li class="tl-item card reveal" style="--d:.06s">
+                <li class="tl-item card reveal">
                   <span class="logo lg-size lgai" aria-hidden="true">LG</span>
                   <div class="tl-body">
                     <div class="tl-top"><b>LG AI Research</b><time>Mar 2025 &ndash; Aug 2025</time></div>
@@ -199,7 +208,7 @@ EXPERIENCE = '''<li class="tl-item card reveal">
                     <p class="tl-desc">Worked on agentic data generation and supervised fine-tuning for EXAONE-VL.</p>
                   </div>
                 </li>
-                <li class="tl-item card reveal" style="--d:.12s">
+                <li class="tl-item card reveal">
                   <span class="logo lg-size lgai" aria-hidden="true">LG</span>
                   <div class="tl-body">
                     <div class="tl-top"><b>LG AI Research</b><time>Jan 2025 &ndash; Mar 2025</time></div>
@@ -207,7 +216,7 @@ EXPERIENCE = '''<li class="tl-item card reveal">
                     <p class="tl-desc">Led development of an OCR model deployed in ChatEXAONE.</p>
                   </div>
                 </li>'''
-EDUCATION = '''<li class="tl-item card reveal" style="--d:.06s">
+EDUCATION = '''<li class="tl-item card reveal">
                   <span class="logo lg-size kaist" aria-hidden="true">K</span>
                   <div class="tl-body">
                     <div class="tl-top"><b>KAIST</b><time>Mar 2026 &ndash; Present</time></div>
@@ -215,7 +224,7 @@ EDUCATION = '''<li class="tl-item card reveal" style="--d:.06s">
                     <p class="tl-desc"><a class="prose-link" href="https://mlv.kaist.ac.kr/" target="_blank" rel="noopener">MLV Lab</a>, advised by Prof. Hyunwoo J. Kim.</p>
                   </div>
                 </li>
-                <li class="tl-item card reveal" style="--d:.12s">
+                <li class="tl-item card reveal">
                   <span class="logo lg-size ku" aria-hidden="true">KU</span>
                   <div class="tl-body">
                     <div class="tl-top"><b>Korea University</b><time>Feb 2026</time></div>
@@ -244,20 +253,16 @@ def tl_cols():
 
 def home():
     root = './'
-    selected = [p for p in PUBS if p['first']]
-    recent = '\n'.join(pub_card(p, root, min(i, 2) * 0.06, compact=True, extra=' featured' if i == 0 else '') for i, p in enumerate(selected))
+    selected = '\n'.join(pub_card(p, root) for p in PUBS if p['first'])
+    venues = ''.join(f'<li>{badge(v)}</li>' for v in ['AAAI 2027', 'NeurIPS 2026', 'ECCV 2026', 'CVPR 2026', 'MICCAI Workshop 2025', 'VISAPP 2025'])
     body = f'''      <section class="hero">
         <div class="wrap">
           <div class="hero-grid">
             <div class="hero-copy">
-              <span class="status reveal"><span class="dot"></span>Research Intern at NAVER Cloud &middot; Nov 2026 &ndash; Present</span>
-              <h1 class="reveal" style="--d:.05s"><span class="hello">Hello, I&rsquo;m</span><span class="grad-text">Seohyun Lee</span></h1>
-              <p class="lead reveal" style="--d:.1s">I build reliable vision-language models that reason, verify, and act across multimodal worlds.</p>
-              <div class="affils reveal" style="--d:.15s">
-                <a class="affil" href="https://mlv.kaist.ac.kr/" target="_blank" rel="noopener"><span class="logo kaist" aria-hidden="true">K</span><span><b>KAIST &middot; MLV Lab</b><small>Integrated M.S./Ph.D. Student</small></span></a>
-                <a class="affil" href="https://www.navercloudcorp.com/" target="_blank" rel="noopener"><span class="logo naver" aria-hidden="true">N</span><span><b>NAVER Cloud</b><small>Research Intern</small></span></a>
-              </div>
-              <div class="cta-row reveal" style="--d:.2s">
+              <h1 class="reveal">Seohyun Lee</h1>
+              <p class="role reveal">Integrated M.S./Ph.D. Student at <a href="https://mlv.kaist.ac.kr/" target="_blank" rel="noopener">KAIST MLV Lab</a> &nbsp;&middot;&nbsp; Research Intern at <a href="https://www.navercloudcorp.com/" target="_blank" rel="noopener">NAVER Cloud</a></p>
+              <p class="lead reveal">I build reliable vision-language models that reason, verify, and act across multimodal worlds.</p>
+              <div class="cta-row reveal">
                 <a class="button primary" href="/pages/publications.html">Publications {ICON['arrow']}</a>
                 <a class="button" href="/cv.pdf" target="_blank" rel="noopener">{ICON['cv']} CV</a>
                 <div class="socials">
@@ -265,57 +270,33 @@ def home():
                 </div>
               </div>
             </div>
-            <div class="portrait reveal" style="--d:.12s">
+            <div class="portrait reveal">
               <img src="./src/images/avatar.jpg" alt="Portrait of Seohyun Lee" width="460" height="460" />
             </div>
           </div>
-
           <div class="venues reveal">
             <span class="label">Published at</span>
-            <ul>
-              <li>AAAI<span>&rsquo;27</span></li>
-              <li>NeurIPS<span>&rsquo;26</span></li>
-              <li>ECCV<span>&rsquo;26</span></li>
-              <li>CVPR<span>&rsquo;26</span></li>
-              <li>MICCAI&nbsp;Workshop<span>&rsquo;25</span></li>
-              <li>VISAPP<span>&rsquo;25</span></li>
-            </ul>
+            <ul>{venues}</ul>
           </div>
         </div>
       </section>
 
-      <section class="section" id="about">
+      <section class="section band" id="about">
         <div class="wrap">
-          <div class="section-head reveal">
-            <div><span class="eyebrow">About</span><h2>Biography &amp; <em>research interests</em></h2></div>
-          </div>
+          <div class="section-head reveal"><h2>About</h2></div>
           <div class="about-grid">
             <div class="bio card reveal">
               <p>I am an integrated M.S./Ph.D. student in the School of Computing at <strong>KAIST</strong>, advised by Prof.&nbsp;Hyunwoo&nbsp;J.&nbsp;Kim at the <a href="https://mlv.kaist.ac.kr/" target="_blank" rel="noopener">MLV&nbsp;Lab</a>. I am currently a research intern at <strong>NAVER&nbsp;Cloud</strong>, where I am advised by <a href="https://taeoh-kim.github.io/" target="_blank" rel="noopener">Taeoh&nbsp;Kim</a>.</p>
               <p>Previously, I interned at <a href="https://www.lgresearch.ai/" target="_blank" rel="noopener">LG&nbsp;AI&nbsp;Research</a> in the Vision Lab&rsquo;s Deep Document Understanding Squad and the EXAONE-VL Post-Training Team. I received my B.S. from Korea&nbsp;University with a double major in International Studies and Computer Science, where I explored AGI and generative models through KUBIG, the Data Science &amp; AI society, under the guidance of Prof.&nbsp;Sungbin&nbsp;Lim.</p>
               <p>My research interests lie in reliable vision-language models for video understanding, multimodal reasoning, and agentic interaction. I am especially interested in post-training, inference-time reasoning, and multimodal retrieval for enabling models to reason, verify, and adapt across multimodal environments.</p>
             </div>
-            <div class="interests">
-              <div class="interest card reveal">
-                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 5v14M17 5v14M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span>
-                <div><b>Video understanding</b><span>Long-video QA, video retrieval, and temporal reasoning with VideoLLMs.</span></div>
-              </div>
-              <div class="interest card reveal" style="--d:.05s">
-                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M2 13v2M22 13v2"/></svg></span>
-                <div><b>Agentic VLMs</b><span>Complex multimodal task solving with agents that plan, search, and verify.</span></div>
-              </div>
-              <div class="interest card reveal" style="--d:.1s">
-                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5 11 16M16 7.5 13 16M8.5 6h7"/></svg></span>
-                <div><b>Prompt optimization</b><span>Optimizing prompts for multi-agent VLM workflows.</span></div>
-              </div>
-              <div class="interest card reveal" style="--d:.15s">
-                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span>
-                <div><b>Long-context understanding</b><span>Multimodal understanding and reasoning over long videos and documents.</span></div>
-              </div>
-              <div class="interest card reveal" style="--d:.2s">
-                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span>
-                <div><b>Reliable VLMs</b><span>Post-training and inference-time optimization for trustworthy reasoning.</span></div>
-              </div>
+            <div class="interests card reveal">
+              <h3>Research Interests</h3>
+              <div class="interest"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 5v14M17 5v14M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><div><b>Video understanding</b><span>Long-video QA, video retrieval, and temporal reasoning with VideoLLMs.</span></div></div>
+              <div class="interest"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M2 13v2M22 13v2"/></svg></span><div><b>Agentic VLMs</b><span>Complex multimodal task solving with agents that plan, search, and verify.</span></div></div>
+              <div class="interest"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5 11 16M16 7.5 13 16M8.5 6h7"/></svg></span><div><b>Prompt optimization</b><span>Optimizing prompts for multi-agent VLM workflows.</span></div></div>
+              <div class="interest"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span><div><b>Long-context understanding</b><span>Multimodal understanding and reasoning over long videos and documents.</span></div></div>
+              <div class="interest"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><div><b>Reliable VLMs</b><span>Post-training and inference-time optimization for trustworthy reasoning.</span></div></div>
             </div>
           </div>
         </div>
@@ -323,21 +304,19 @@ def home():
 
       <section class="section" id="experience">
         <div class="wrap">
-          <div class="section-head reveal">
-            <div><span class="eyebrow">Background</span><h2>Experience &amp; <em>education</em></h2></div>
-          </div>
+          <div class="section-head reveal"><h2>Experience &amp; Education</h2></div>
 {tl_cols()}
         </div>
       </section>
 
-      <section class="section" id="selected">
+      <section class="section band" id="selected">
         <div class="wrap">
           <div class="section-head reveal">
-            <div><span class="eyebrow">Research</span><h2>Selected <em>publications</em></h2><p class="section-sub"><sup>*</sup> Equal contribution</p></div>
+            <div><h2>Selected Publications</h2><p class="section-sub"><sup>*</sup> Equal contribution</p></div>
             <a class="more-link" href="/pages/publications.html">All {len(PUBS)} works &rarr;</a>
           </div>
-          <ul class="pub-grid">
-{recent}
+          <ul class="pub-list">
+{selected}
           </ul>
         </div>
       </section>'''
@@ -350,20 +329,19 @@ def publications():
     groups = ''
     for key, title in GROUPS:
         items = [p for p in PUBS if p['group'] == key]
-        cards = '\n'.join(pub_card(p, root, min(i, 3) * 0.05) for i, p in enumerate(items))
+        cards = '\n'.join(pub_card(p, root) for p in items)
         groups += f'''
           <div class="group">
-            <div class="group-title"><b>{title}</b><span>{len(items):02d}</span></div>
+            <div class="group-title">{title}<span>{len(items)}</span></div>
             <ul class="pub-list">
 {cards}
             </ul>
           </div>'''
     body = f'''      <section class="page-hero">
         <div class="wrap">
-          <span class="eyebrow reveal">Research</span>
-          <h1 class="reveal" style="--d:.05s">Publications <em class="grad-text">&amp; preprints</em></h1>
-          <p class="reveal" style="--d:.1s">Vision-language models, agentic reasoning, and long-video understanding. Click any figure to enlarge it.</p>
-          <div class="toolbar reveal" style="--d:.15s">
+          <h1 class="reveal">Publications</h1>
+          <p class="reveal">Vision-language models, agentic reasoning, and long-video understanding. Click any figure to enlarge it.</p>
+          <div class="toolbar reveal">
             <div class="filters" role="group" aria-label="Filter publications">
               <button class="chip" type="button" data-filter="all" aria-pressed="true">All<sup>{n['all']}</sup></button>
               <button class="chip" type="button" data-filter="first" aria-pressed="false">Selected<sup>{n['first']}</sup></button>
@@ -404,7 +382,7 @@ def awards():
         links = ''.join(f'<a href="{u}" target="_blank" rel="noopener">{ICON[k]}{t}</a>' for k, t, u in a['links'])
         links = f'\n              <div class="links">{links}</div>' if links else ''
         cards += f'''
-            <li class="award card reveal" style="--d:{(i % 2) * 0.06:.2f}s">
+            <li class="award card reveal">
               <button class="award-fig{' contain' if a.get('contain') else ''}" type="button" data-zoom data-caption="{a['rank']} &middot; {a['title']}" aria-label="Enlarge image: {a['title']}">
                 <img src="{root}src/images/awards/{a['img']}" alt="{a['rank']}, {a['title']}" loading="lazy" />
               </button>
@@ -417,9 +395,8 @@ def awards():
             </li>'''
     body = f'''      <section class="page-hero">
         <div class="wrap">
-          <span class="eyebrow reveal">Recognition</span>
-          <h1 class="reveal" style="--d:.05s">Awards <em class="grad-text">&amp; honors</em></h1>
-          <p class="reveal" style="--d:.1s">Paper awards and competition wins.</p>
+          <h1 class="reveal">Awards</h1>
+          <p class="reveal">Paper awards and competition wins.</p>
         </div>
       </section>
 
@@ -436,8 +413,7 @@ def experience():
     root = '../'
     body = f'''      <section class="page-hero">
         <div class="wrap">
-          <span class="eyebrow reveal">Background</span>
-          <h1 class="reveal" style="--d:.05s">Experience <em class="grad-text">&amp; education</em></h1>
+          <h1 class="reveal">Experience &amp; Education</h1>
         </div>
       </section>
 

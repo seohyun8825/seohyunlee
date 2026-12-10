@@ -27,65 +27,6 @@
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // Cursor spotlight on cards
-  document.addEventListener('pointermove', function (ev) {
-    var card = ev.target.closest && ev.target.closest('.card');
-    if (!card) return;
-    var r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
-    card.style.setProperty('--my', (ev.clientY - r.top) + 'px');
-  }, { passive: true });
-
-  // Constellation background
-  (function () {
-    var canvas = document.getElementById('bg');
-    if (!canvas || reduceMotion) return;
-    var ctx = canvas.getContext('2d');
-    var w, h, ratio, pts = [], mouse = { x: -9999, y: -9999 }, running = true;
-    function resize() {
-      ratio = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth; h = window.innerHeight;
-      canvas.width = Math.floor(w * ratio); canvas.height = Math.floor(h * ratio);
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      var n = Math.max(28, Math.min(80, Math.round(w * h / 26000)));
-      pts = [];
-      for (var i = 0; i < n; i++) {
-        pts.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.22, vy: (Math.random() - 0.5) * 0.22, r: 0.7 + Math.random() * 1.5, mint: Math.random() > 0.55 });
-      }
-    }
-    window.addEventListener('resize', resize, { passive: true });
-    window.addEventListener('pointermove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-    document.addEventListener('visibilitychange', function () { running = !document.hidden; if (running) requestAnimationFrame(step); });
-    resize();
-    function step() {
-      if (!running) return;
-      ctx.clearRect(0, 0, w, h);
-      var i, j, a, b, dx, dy, d;
-      for (i = 0; i < pts.length; i++) {
-        a = pts[i];
-        a.x += a.vx; a.y += a.vy;
-        if (a.x < -20) a.x = w + 20; else if (a.x > w + 20) a.x = -20;
-        if (a.y < -20) a.y = h + 20; else if (a.y > h + 20) a.y = -20;
-        ctx.fillStyle = a.mint ? 'rgba(46,230,197,0.55)' : 'rgba(170,155,255,0.55)';
-        ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.283); ctx.fill();
-        for (j = i + 1; j < pts.length; j++) {
-          b = pts[j]; dx = a.x - b.x; dy = a.y - b.y; d = dx * dx + dy * dy;
-          if (d < 17000) {
-            ctx.strokeStyle = 'rgba(160,150,255,' + (0.11 * (1 - d / 17000)).toFixed(3) + ')';
-            ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-          }
-        }
-        dx = a.x - mouse.x; dy = a.y - mouse.y; d = dx * dx + dy * dy;
-        if (d < 36000) {
-          ctx.strokeStyle = 'rgba(46,230,197,' + (0.3 * (1 - d / 36000)).toFixed(3) + ')';
-          ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
-        }
-      }
-      requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  })();
-
   // Publication filters
   (function () {
     var chips = [].slice.call(document.querySelectorAll('.chip[data-filter]'));
