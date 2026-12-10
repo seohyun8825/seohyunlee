@@ -31,7 +31,7 @@ PUBS = [
          authors='Ji Soo Lee, Jinyoung Park, Seohyun Lee, Jongha Kim, Joonmyung Choi, Jinsung Yoon, Hyunwoo J. Kim',
          links=[('arXiv', 'arXiv', 'https://arxiv.org/abs/2608.26684'), ('Code', 'Code', 'https://github.com/mlvlab/VideoEcho-R1')]),
     dict(id='videosearchr1', name='VideoSearch-R1', rest='Iterative Video Retrieval and Reasoning via Soft Query Refinement',
-         venue='ECCV 2026', group='pub', first=True, img='videosearchr1.png?v=2', tags=['Oral &middot; Video4Real Workshop @ ECCV 2026'],
+         venue='ECCV 2026', group='pub', first=True, img='videosearchr1.png?v=2', tags=['Oral &middot; Video4Real @ ECCV 2026'],
          authors='Seohyun Lee*, Seoung Choi*, Dohwan Ko*, Jongha Kim, Hyunwoo J. Kim',
          links=[('arXiv', 'arXiv', 'https://arxiv.org/abs/2607.00446'), ('Code', 'Code', 'https://github.com/mlvlab/VideoSearch-R1'), ('Project', 'Project', 'https://mlvlab.github.io/VideoSearch-R1/')]),
     dict(id='moegrpo', name='MoE-GRPO', rest='Optimizing Mixture-of-Experts via Reinforcement Learning in Vision-Language Models',
