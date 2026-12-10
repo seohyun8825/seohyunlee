@@ -6,7 +6,7 @@ import html
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
-CSS_V, JS_V = 10, 2
+CSS_V, JS_V = 12, 2
 
 ICON = {
     'arXiv': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
@@ -65,7 +65,7 @@ PUBS = [
          authors_html='Main contributor, LG AI Research',
          links=[('Video', 'Video', 'https://www.youtube.com/watch?v=EGzIMo4AizA&t=1323s')]),
 ]
-GROUPS = [('pub', 'Conference &amp; Workshop Papers'), ('review', 'Under Review'), ('talk', 'Talks')]
+GROUPS = [('pub', 'Conference &amp; Workshop Papers'), ('review', 'Under Review'), ('talk', 'Technical Contribution')]
 
 
 def authors_html(p):
@@ -201,7 +201,7 @@ EXPERIENCE = '''<li class="tl-item card reveal">
                   </div>
                 </li>
                 <li class="tl-item card reveal">
-                  <span class="logo lg-size lgai" aria-hidden="true">LG</span>
+                  <img class="logo-img" src="/src/images/lg-emblem.png" alt="" width="44" height="44" />
                   <div class="tl-body">
                     <div class="tl-top"><b>LG AI Research</b><time>Mar 2025 &ndash; Aug 2025</time></div>
                     <p class="tl-role">Intern, EXAONE-VL Post-Training Team</p>
@@ -209,7 +209,7 @@ EXPERIENCE = '''<li class="tl-item card reveal">
                   </div>
                 </li>
                 <li class="tl-item card reveal">
-                  <span class="logo lg-size lgai" aria-hidden="true">LG</span>
+                  <img class="logo-img" src="/src/images/lg-emblem.png" alt="" width="44" height="44" />
                   <div class="tl-body">
                     <div class="tl-top"><b>LG AI Research</b><time>Jan 2025 &ndash; Mar 2025</time></div>
                     <p class="tl-role">Intern, Vision Lab, Deep Document Understanding Squad</p>
@@ -217,7 +217,7 @@ EXPERIENCE = '''<li class="tl-item card reveal">
                   </div>
                 </li>'''
 EDUCATION = '''<li class="tl-item card reveal">
-                  <span class="logo lg-size kaist" aria-hidden="true">K</span>
+                  <img class="logo-img seal" src="/src/images/kaist.png" alt="" width="44" height="44" />
                   <div class="tl-body">
                     <div class="tl-top"><b>KAIST</b><time>Mar 2026 &ndash; Present</time></div>
                     <p class="tl-role">Integrated M.S./Ph.D., School of Computing</p>
@@ -225,7 +225,7 @@ EDUCATION = '''<li class="tl-item card reveal">
                   </div>
                 </li>
                 <li class="tl-item card reveal">
-                  <span class="logo lg-size ku" aria-hidden="true">KU</span>
+                  <img class="logo-img seal" src="/src/images/korea-univ.png" alt="" width="44" height="44" />
                   <div class="tl-body">
                     <div class="tl-top"><b>Korea University</b><time>Feb 2026</time></div>
                     <p class="tl-role">B.S., International Studies &amp; Computer Science</p>
@@ -292,11 +292,9 @@ def home():
             </div>
             <div class="interests card reveal">
               <h3>Research Interests</h3>
-              <div class="interest"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 5v14M17 5v14M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><div><b>Video understanding</b><span>Long-video QA, video retrieval, and temporal reasoning with VideoLLMs.</span></div></div>
-              <div class="interest"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M2 13v2M22 13v2"/></svg></span><div><b>Agentic VLMs</b><span>Complex multimodal task solving with agents that plan, search, and verify.</span></div></div>
-              <div class="interest"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5 11 16M16 7.5 13 16M8.5 6h7"/></svg></span><div><b>Prompt optimization</b><span>Optimizing prompts for multi-agent VLM workflows.</span></div></div>
-              <div class="interest"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span><div><b>Long-context understanding</b><span>Multimodal understanding and reasoning over long videos and documents.</span></div></div>
-              <div class="interest"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><div><b>Reliable VLMs</b><span>Post-training and inference-time optimization for trustworthy reasoning.</span></div></div>
+              <div class="interest"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 5v14M17 5v14M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><div><b>Video understanding</b><span>Long-video QA, retrieval, and temporal reasoning.</span></div></div>
+              <div class="interest"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M2 13v2M22 13v2"/></svg></span><div><b>Agentic VLMs</b><span>Multi-agent workflows and prompt optimization.</span></div></div>
+              <div class="interest"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><div><b>Reliable VLMs</b><span>Post-training and inference-time reasoning.</span></div></div>
             </div>
           </div>
         </div>

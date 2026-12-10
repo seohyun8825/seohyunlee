@@ -185,10 +185,9 @@ button { font: inherit; color: inherit; }
 /* ---------- Monogram logos ---------- */
 .logo { flex: 0 0 auto; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 7px; font-weight: 800; font-size: 13px; color: #fff; letter-spacing: -0.02em; }
 .logo.lg-size { width: 44px; height: 44px; border-radius: 9px; font-size: 15px; }
-.logo.kaist { background: #004191; }
+.logo-img { flex: 0 0 auto; width: 44px; height: 44px; padding: 7px; border-radius: 9px; border: 1px solid var(--line); background: #fff; object-fit: contain; }
+.logo-img.seal { padding: 3px; }
 .logo.naver { background: #03c75a; }
-.logo.lgai { background: #a50034; }
-.logo.ku { background: #8b0029; }
 
 /* ---------- About ---------- */
 .about-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 24px; align-items: start; }
