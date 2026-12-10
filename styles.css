@@ -294,29 +294,6 @@ main { position: relative; z-index: 1; }
 @property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @keyframes spin { to { --spin: 360deg; } }
 .portrait img { position: relative; width: 100%; height: 100%; object-fit: cover; border-radius: 28px; }
-.portrait .float {
-  position: absolute;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 9px 14px;
-  border-radius: 14px;
-  border: 1px solid var(--border-strong);
-  background: rgba(12, 14, 24, 0.78);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.8);
-  animation: bob 6s ease-in-out infinite;
-}
-.portrait .float small { display: block; font-weight: 500; font-size: 11.5px; color: var(--muted); }
-.portrait .f1 { left: -78px; bottom: -22px; }
-.portrait .f2 { right: -70px; top: -18px; animation-delay: -3s; }
-@keyframes bob { 50% { transform: translateY(-8px); } }
-
 /* Venue strip */
 .venues { margin-top: 64px; padding: 18px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
 .venues .label { font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
@@ -540,8 +517,6 @@ main { position: relative; z-index: 1; }
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; gap: 44px; }
   .portrait { justify-self: start; order: -1; width: 150px; }
-  .portrait .f1 { left: auto; right: -200px; bottom: 12px; }
-  .portrait .f2 { right: -150px; top: 12px; }
   .hero { padding-top: 120px; }
   .about-grid, .tl-cols { grid-template-columns: 1fr; }
   .pub, .pub-grid .pub.featured { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
@@ -563,7 +538,6 @@ main { position: relative; z-index: 1; }
 @media (max-width: 520px) {
   .wrap { padding: 0 18px; }
   .portrait { width: 120px; }
-  .portrait .float { display: none; }
   .socials { margin-left: 0; }
   .tl-item { padding: 18px; gap: 13px; }
   .pub h3 { font-size: 17.5px; }

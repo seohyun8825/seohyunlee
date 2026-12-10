@@ -6,7 +6,7 @@ import html
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
-CSS_V, JS_V = 8, 1
+CSS_V, JS_V = 9, 1
 
 ICON = {
     'arXiv': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
@@ -267,8 +267,6 @@ def home():
             </div>
             <div class="portrait reveal" style="--d:.12s">
               <img src="./src/images/avatar.jpg" alt="Portrait of Seohyun Lee" width="460" height="460" />
-              <a class="float f2" href="/pages/publications.html#videogps" style="text-decoration:none"><span class="logo" style="background:var(--grad);color:#0a0b12" aria-hidden="true">AI</span><span>VideoGPS<small>AAAI 2027</small></span></a>
-              <a class="float f1" href="/pages/awards.html" style="text-decoration:none"><span class="logo" style="background:linear-gradient(135deg,#ffc46b,#ff9f6b);color:#1a1206" aria-hidden="true">{ICON['trophy']}</span><span>Best Paper Award<small>MedAGI @ MICCAI 2025</small></span></a>
             </div>
           </div>
 
