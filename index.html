@@ -9,13 +9,13 @@
     <meta property="og:description" content="Seohyun Lee — integrated M.S./Ph.D. student at KAIST MLV Lab and research intern at NAVER Cloud, working on reliable vision-language models, agentic reasoning, and video understanding." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.seohyunleee.com/" />
-    <meta property="og:image" content="https://www.seohyunleee.com/src/images/og.jpg" />
+    <meta property="og:image" content="https://www.seohyunleee.com/src/images/avatar.jpg" />
     <meta name="theme-color" content="#07080e" />
-    <link rel="icon" type="image/png" href="./src/images/favicon.png" />
+    <link rel="icon" type="image/png" href="./src/images/favicon.png?v=2" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css?v=7" />
+    <link rel="stylesheet" href="./styles.css?v=8" />
   </head>
   <body>
     <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
@@ -23,7 +23,7 @@
 
     <header class="site-header">
       <nav class="nav" aria-label="Primary">
-        <a class="brand" href="/"><img src="./src/images/favicon.png" alt="" width="30" height="30" /><span>Seohyun Lee</span></a>
+        <a class="brand" href="/"><img src="./src/images/favicon.png?v=2" alt="" width="30" height="30" /><span>Seohyun Lee</span></a>
         <div class="nav-links"><a href="/" class="nav-link active" aria-current="page">About</a><a href="/pages/publications.html" class="nav-link">Publications</a><a href="/pages/awards.html" class="nav-link">Awards</a><a href="/cv.pdf" class="nav-link cv" target="_blank" rel="noopener">CV</a></div>
       </nav>
     </header>
@@ -53,7 +53,7 @@
               </div>
             </div>
             <div class="portrait reveal" style="--d:.12s">
-              <img src="./src/images/portrait.jpg" alt="Portrait of Seohyun Lee" width="720" height="864" />
+              <img src="./src/images/avatar.jpg" alt="Portrait of Seohyun Lee" width="460" height="460" />
               <a class="float f2" href="/pages/publications.html#videogps" style="text-decoration:none"><span class="logo" style="background:var(--grad);color:#0a0b12" aria-hidden="true">AI</span><span>VideoGPS<small>AAAI 2027</small></span></a>
               <a class="float f1" href="/pages/awards.html" style="text-decoration:none"><span class="logo" style="background:linear-gradient(135deg,#ffc46b,#ff9f6b);color:#1a1206" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg></span><span>Best Paper Award<small>MedAGI @ MICCAI 2025</small></span></a>
             </div>
@@ -166,14 +166,14 @@
         </div>
       </section>
 
-      <section class="section" id="recent">
+      <section class="section" id="selected">
         <div class="wrap">
           <div class="section-head reveal">
-            <div><span class="eyebrow">Research</span><h2>Recent <em>publications</em></h2></div>
+            <div><span class="eyebrow">Research</span><h2>Selected <em>publications</em></h2><p class="section-sub">First-author and co-first-author works. <sup>*</sup> Equal contribution.</p></div>
             <a class="more-link" href="/pages/publications.html">All 10 works &rarr;</a>
           </div>
           <ul class="pub-grid">
-          <li class="pub card reveal" id="videogps" data-tags="all pub first" style="--d:0.00s">
+          <li class="pub card reveal featured" id="videogps" data-tags="all pub first" style="--d:0.00s">
             <button class="pub-fig" type="button" data-zoom data-caption="VideoGPS: Navigating an Agent-Readable Video Map for Long-Video QA" aria-label="Enlarge figure: VideoGPS">
               <img src="./src/images/publications/videogps.webp" alt="VideoGPS overview figure" loading="lazy" />
               <span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
@@ -186,20 +186,7 @@
               <div class="links"><a href="https://github.com/mlvlab/VideoGPS" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.36-1.2-3.36-1.2-.46-1.2-1.13-1.52-1.13-1.52-.92-.65.07-.64.07-.64 1.02.07 1.56 1.06 1.56 1.06.9 1.58 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.33.1-2.76 0 0 .84-.28 2.75 1.05A9.2 9.2 0 0 1 12 7.07c.85 0 1.7.12 2.5.34 1.9-1.33 2.74-1.05 2.74-1.05.56 1.43.21 2.51.11 2.76.64.72 1.02 1.64 1.02 2.76 0 3.93-2.34 4.8-4.57 5.05.36.32.68.95.68 1.92 0 1.38-.01 2.49-.01 2.83 0 .27.18.6.69.49A10.04 10.04 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>Code (coming soon)</a></div>
             </div>
           </li>
-          <li class="pub card reveal" id="videoecho" data-tags="all pub" style="--d:0.06s">
-            <button class="pub-fig" type="button" data-zoom data-caption="Reason in the Words You Speak: Idiolectal Paraphrasing Off-Policy Traces for Reasoning Distillation in VideoLLMs" aria-label="Enlarge figure: Reason in the Words You Speak">
-              <img src="./src/images/publications/videoecho.webp" alt="Reason in the Words You Speak overview figure" loading="lazy" />
-              <span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-            </button>
-            <div class="pub-body">
-              <div class="pub-tags"><span class="venue">NeurIPS 2026</span></div>
-              <h3><span class="name">Reason in the Words You Speak</span>: Idiolectal Paraphrasing Off-Policy Traces for Reasoning Distillation in VideoLLMs</h3>
-              <p class="authors">Ji Soo Lee, Jinyoung Park, <span class="me">Seohyun Lee</span>, Jongha Kim, Joonmyung Choi, Jinsung Yoon, Hyunwoo J. Kim</p>
-              <p class="collab">In collaboration with <b>Google Cloud AI</b></p>
-              <div class="links"><a href="https://arxiv.org/abs/2608.26684" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>arXiv</a><a href="https://github.com/mlvlab/VideoEcho-R1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.36-1.2-3.36-1.2-.46-1.2-1.13-1.52-1.13-1.52-.92-.65.07-.64.07-.64 1.02.07 1.56 1.06 1.56 1.06.9 1.58 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.33.1-2.76 0 0 .84-.28 2.75 1.05A9.2 9.2 0 0 1 12 7.07c.85 0 1.7.12 2.5.34 1.9-1.33 2.74-1.05 2.74-1.05.56 1.43.21 2.51.11 2.76.64.72 1.02 1.64 1.02 2.76 0 3.93-2.34 4.8-4.57 5.05.36.32.68.95.68 1.92 0 1.38-.01 2.49-.01 2.83 0 .27.18.6.69.49A10.04 10.04 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>Code</a></div>
-            </div>
-          </li>
-          <li class="pub card reveal" id="videosearchr1" data-tags="all pub first" style="--d:0.12s">
+          <li class="pub card reveal" id="videosearchr1" data-tags="all pub first" style="--d:0.06s">
             <button class="pub-fig" type="button" data-zoom data-caption="VideoSearch-R1: Iterative Video Retrieval and Reasoning via Soft Query Refinement" aria-label="Enlarge figure: VideoSearch-R1">
               <img src="./src/images/publications/videosearchr1.png?v=2" alt="VideoSearch-R1 overview figure" loading="lazy" />
               <span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
@@ -211,16 +198,65 @@
               <div class="links"><a href="https://arxiv.org/abs/2607.00446" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>arXiv</a><a href="https://github.com/mlvlab/VideoSearch-R1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.36-1.2-3.36-1.2-.46-1.2-1.13-1.52-1.13-1.52-.92-.65.07-.64.07-.64 1.02.07 1.56 1.06 1.56 1.06.9 1.58 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.33.1-2.76 0 0 .84-.28 2.75 1.05A9.2 9.2 0 0 1 12 7.07c.85 0 1.7.12 2.5.34 1.9-1.33 2.74-1.05 2.74-1.05.56 1.43.21 2.51.11 2.76.64.72 1.02 1.64 1.02 2.76 0 3.93-2.34 4.8-4.57 5.05.36.32.68.95.68 1.92 0 1.38-.01 2.49-.01 2.83 0 .27.18.6.69.49A10.04 10.04 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>Code</a><a href="https://mlvlab.github.io/VideoSearch-R1/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Project</a></div>
             </div>
           </li>
-          <li class="pub card reveal" id="moegrpo" data-tags="all pub" style="--d:0.18s">
-            <button class="pub-fig" type="button" data-zoom data-caption="MoE-GRPO: Optimizing Mixture-of-Experts via Reinforcement Learning in Vision-Language Models" aria-label="Enlarge figure: MoE-GRPO">
-              <img src="./src/images/publications/moe-grpo.png" alt="MoE-GRPO overview figure" loading="lazy" />
+          <li class="pub card reveal" id="drsimon" data-tags="all pub first" style="--d:0.12s">
+            <button class="pub-fig" type="button" data-zoom data-caption="DR.SIMON: Domain-wise Rewrite for Segment-Informed Medical Oversight Network" aria-label="Enlarge figure: DR.SIMON">
+              <img src="./src/images/publications/drsimon.png" alt="DR.SIMON overview figure" loading="lazy" />
               <span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
             </button>
             <div class="pub-body">
-              <div class="pub-tags"><span class="venue">CVPR 2026</span></div>
-              <h3><span class="name">MoE-GRPO</span>: Optimizing Mixture-of-Experts via Reinforcement Learning in Vision-Language Models</h3>
-              <p class="authors">Dohwan Ko, Jinyoung Park, Seoung Choi, Sanghyeok Lee, <span class="me">Seohyun Lee</span>, Hyunwoo J. Kim</p>
-              <div class="links"><a href="https://arxiv.org/abs/2603.24984" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>arXiv</a><a href="https://github.com/mlvlab/MoE-GRPO" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.36-1.2-3.36-1.2-.46-1.2-1.13-1.52-1.13-1.52-.92-.65.07-.64.07-.64 1.02.07 1.56 1.06 1.56 1.06.9 1.58 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.33.1-2.76 0 0 .84-.28 2.75 1.05A9.2 9.2 0 0 1 12 7.07c.85 0 1.7.12 2.5.34 1.9-1.33 2.74-1.05 2.74-1.05.56 1.43.21 2.51.11 2.76.64.72 1.02 1.64 1.02 2.76 0 3.93-2.34 4.8-4.57 5.05.36.32.68.95.68 1.92 0 1.38-.01 2.49-.01 2.83 0 .27.18.6.69.49A10.04 10.04 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>Code</a><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Ko_MoE-GRPO_Optimizing_Mixture-of-Experts_via_Reinforcement_Learning_in_Vision-Language_Models_CVPR_2026_paper.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 12h8M8 16h8M8 8h4"/></svg>Paper</a></div>
+              <div class="pub-tags"><span class="venue">MedAGI Workshop @ MICCAI 2025</span><span class="tag">Oral</span><span class="tag">Best Paper Award</span></div>
+              <h3><span class="name">DR.SIMON</span>: Domain-wise Rewrite for Segment-Informed Medical Oversight Network</h3>
+              <p class="authors"><span class="me">Seohyun Lee</span>, Suhyun Choe, Jaeha Choi, Jin Won Lee</p>
+              <div class="links"><a href="https://doi.org/10.1007/978-3-032-07845-2_10" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 12h8M8 16h8M8 8h4"/></svg>Paper</a><a href="https://github.com/drsimon-rewrite/DR.SIMON" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.36-1.2-3.36-1.2-.46-1.2-1.13-1.52-1.13-1.52-.92-.65.07-.64.07-.64 1.02.07 1.56 1.06 1.56 1.06.9 1.58 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.33.1-2.76 0 0 .84-.28 2.75 1.05A9.2 9.2 0 0 1 12 7.07c.85 0 1.7.12 2.5.34 1.9-1.33 2.74-1.05 2.74-1.05.56 1.43.21 2.51.11 2.76.64.72 1.02 1.64 1.02 2.76 0 3.93-2.34 4.8-4.57 5.05.36.32.68.95.68 1.92 0 1.38-.01 2.49-.01 2.83 0 .27.18.6.69.49A10.04 10.04 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>Code</a><a href="https://drsimon-rewrite.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Project</a></div>
+            </div>
+          </li>
+          <li class="pub card reveal" id="odpg" data-tags="all pub first" style="--d:0.12s">
+            <button class="pub-fig" type="button" data-zoom data-slides data-caption="ODPG: Outfitting Diffusion with Pose-Guided Conditions" aria-label="Enlarge figure: ODPG">
+              <img class="slide active" src="./src/images/publications/odpg1.png" alt="ODPG overview figure 1" loading="lazy" /><img class="slide" src="./src/images/publications/odpg2.png" alt="ODPG overview figure 2" loading="lazy" /><img class="slide" src="./src/images/publications/odpg3.png" alt="ODPG overview figure 3" loading="lazy" />
+              <span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+            </button>
+            <div class="pub-body">
+              <div class="pub-tags"><span class="venue">VISAPP 2025</span><span class="tag">Oral</span><span class="tag">Conference Registration Grant</span></div>
+              <h3><span class="name">ODPG</span>: Outfitting Diffusion with Pose-Guided Conditions</h3>
+              <p class="authors"><span class="me">Seohyun Lee</span><sup>*</sup>, Jintae Park<sup>*</sup>, Sanghyeok Park<sup>*</sup></p>
+              <div class="links"><a href="https://arxiv.org/abs/2501.06769" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>arXiv</a><a href="https://github.com/seohyun8825/ODPG-Outfitting-Diffusion-with-Pose-Guided-conditions-" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.36-1.2-3.36-1.2-.46-1.2-1.13-1.52-1.13-1.52-.92-.65.07-.64.07-.64 1.02.07 1.56 1.06 1.56 1.06.9 1.58 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.33.1-2.76 0 0 .84-.28 2.75 1.05A9.2 9.2 0 0 1 12 7.07c.85 0 1.7.12 2.5.34 1.9-1.33 2.74-1.05 2.74-1.05.56 1.43.21 2.51.11 2.76.64.72 1.02 1.64 1.02 2.76 0 3.93-2.34 4.8-4.57 5.05.36.32.68.95.68 1.92 0 1.38-.01 2.49-.01 2.83 0 .27.18.6.69.49A10.04 10.04 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>Code</a><a href="https://www.scitepress.org/publishedPapers/2025/131506/pdf/index.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 12h8M8 16h8M8 8h4"/></svg>Paper</a></div>
+            </div>
+          </li>
+          <li class="pub card reveal" id="videofoundry" data-tags="all review first" style="--d:0.12s">
+            <button class="pub-fig" type="button" data-zoom data-caption="VideoFoundry: A Self-Evolving Agentic Data Engine for Scalable Video Collection and Annotation" aria-label="Enlarge figure: VideoFoundry">
+              <img src="./src/images/publications/videofoundry.webp" alt="VideoFoundry overview figure" loading="lazy" />
+              <span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+            </button>
+            <div class="pub-body">
+              <div class="pub-tags"><span class="venue review">Under Review</span></div>
+              <h3><span class="name">VideoFoundry</span>: A Self-Evolving Agentic Data Engine for Scalable Video Collection and Annotation</h3>
+              <p class="authors"><span class="me">Seohyun Lee</span><sup>*</sup>, Dohwan Ko<sup>*</sup>, Jihwan Park, Jinyoung Park, Sihyeon Kim, Joonmyung Choi, Jaewon Chu, Heera Kim, Nuri Kim, Hyunwoo J. Kim</p>
+              <p class="collab">In collaboration with <b>Hanwha Vision</b></p>
+            </div>
+          </li>
+          <li class="pub card reveal" id="mmenterprise" data-tags="all review first" style="--d:0.12s">
+            <button class="pub-fig" type="button" data-zoom data-caption="MMEnterprise-Bench: Evaluating Enterprise Agents over Evolving Multimodal Records" aria-label="Enlarge figure: MMEnterprise-Bench">
+              <img src="./src/images/publications/mmenterprise.webp" alt="MMEnterprise-Bench overview figure" loading="lazy" />
+              <span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+            </button>
+            <div class="pub-body">
+              <div class="pub-tags"><span class="venue review">Under Review</span></div>
+              <h3><span class="name">MMEnterprise-Bench</span>: Evaluating Enterprise Agents over Evolving Multimodal Records</h3>
+              <p class="authors"><span class="me">Seohyun Lee</span><sup>*</sup>, Jongha Kim<sup>*</sup>, Dohwan Ko, Ji Soo Lee, Seoung Choi, Jayun Koo, Hyunwoo J. Kim</p>
+              <div class="links"><a href="https://arxiv.org/abs/2610.27911" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>arXiv</a><a href="https://github.com/mlvlab/MMEnterprise-Bench" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.36-1.2-3.36-1.2-.46-1.2-1.13-1.52-1.13-1.52-.92-.65.07-.64.07-.64 1.02.07 1.56 1.06 1.56 1.06.9 1.58 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.33.1-2.76 0 0 .84-.28 2.75 1.05A9.2 9.2 0 0 1 12 7.07c.85 0 1.7.12 2.5.34 1.9-1.33 2.74-1.05 2.74-1.05.56 1.43.21 2.51.11 2.76.64.72 1.02 1.64 1.02 2.76 0 3.93-2.34 4.8-4.57 5.05.36.32.68.95.68 1.92 0 1.38-.01 2.49-.01 2.83 0 .27.18.6.69.49A10.04 10.04 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>Code</a></div>
+            </div>
+          </li>
+          <li class="pub card reveal" id="cepo" data-tags="all review first" style="--d:0.12s">
+            <button class="pub-fig" type="button" data-zoom data-caption="CEPO: Coordinator-Executor Prompt Optimization for Multi-Agent Document Understanding" aria-label="Enlarge figure: CEPO">
+              <img src="./src/images/publications/cepo.webp" alt="CEPO overview figure" loading="lazy" />
+              <span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+            </button>
+            <div class="pub-body">
+              <div class="pub-tags"><span class="venue review">Under Review</span></div>
+              <h3><span class="name">CEPO</span>: Coordinator-Executor Prompt Optimization for Multi-Agent Document Understanding</h3>
+              <p class="authors">Jongha Kim<sup>*</sup>, <span class="me">Seohyun Lee</span><sup>*</sup>, Jonathan Minho Chung, Jinsung Yoon, Hyunwoo J. Kim</p>
+              <p class="collab">In collaboration with <b>Google Cloud AI</b></p>
+              <div class="links"><a href="https://arxiv.org/abs/2610.34722" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>arXiv</a><a href="https://mlvlab.github.io/CEPO/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Project</a></div>
             </div>
           </li>
           </ul>

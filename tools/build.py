@@ -6,7 +6,7 @@ import html
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
-CSS_V, JS_V = 7, 1
+CSS_V, JS_V = 8, 1
 
 ICON = {
     'arXiv': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
@@ -81,7 +81,7 @@ def authors_html(p):
     return ', '.join(out)
 
 
-def pub_card(p, root, delay=0, compact=False):
+def pub_card(p, root, delay=0, compact=False, extra=''):
     imgs = p['img'] if isinstance(p['img'], list) else [p['img']]
     base = f'{root}src/images/publications/'
     alt = f"{p['name']} overview figure"
@@ -103,7 +103,7 @@ def pub_card(p, root, delay=0, compact=False):
     if compact and p['links']:
         k, t, u = p['links'][0]
         links = f'\n              <div class="links">' + ''.join(f'<a href="{html.escape(u)}" target="_blank" rel="noopener">{ICON[k]}{t}</a>' for k, t, u in p['links'][:3]) + '</div>'
-    return f'''          <li class="pub card reveal" id="{p['id']}" data-tags="{data_tags}" style="--d:{delay:.2f}s">
+    return f'''          <li class="pub card reveal{extra}" id="{p['id']}" data-tags="{data_tags}" style="--d:{delay:.2f}s">
             <button class="{cls}" type="button" data-zoom{slides} data-caption="{html.escape(p['name'])}: {html.escape(p['rest'])}" aria-label="Enlarge figure: {html.escape(p['name'])}">
               {inner}
               <span class="zoom">{ICON['zoom']}</span>
@@ -145,9 +145,9 @@ def page(title, desc, active, root, body):
     <meta property="og:description" content="{desc}" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.seohyunleee.com/" />
-    <meta property="og:image" content="https://www.seohyunleee.com/src/images/og.jpg" />
+    <meta property="og:image" content="https://www.seohyunleee.com/src/images/avatar.jpg" />
     <meta name="theme-color" content="#07080e" />
-    <link rel="icon" type="image/png" href="{root}src/images/favicon.png" />
+    <link rel="icon" type="image/png" href="{root}src/images/favicon.png?v=2" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -159,7 +159,7 @@ def page(title, desc, active, root, body):
 
     <header class="site-header">
       <nav class="nav" aria-label="Primary">
-        <a class="brand" href="/"><img src="{root}src/images/favicon.png" alt="" width="30" height="30" /><span>Seohyun Lee</span></a>
+        <a class="brand" href="/"><img src="{root}src/images/favicon.png?v=2" alt="" width="30" height="30" /><span>Seohyun Lee</span></a>
         <div class="nav-links">{links}<a href="/cv.pdf" class="nav-link cv" target="_blank" rel="noopener">CV</a></div>
       </nav>
     </header>
@@ -244,7 +244,8 @@ def tl_cols():
 
 def home():
     root = './'
-    recent = '\n'.join(pub_card(p, root, i * 0.06, compact=True) for i, p in enumerate(PUBS[:4]))
+    selected = [p for p in PUBS if p['first']]
+    recent = '\n'.join(pub_card(p, root, min(i, 2) * 0.06, compact=True, extra=' featured' if i == 0 else '') for i, p in enumerate(selected))
     body = f'''      <section class="hero">
         <div class="wrap">
           <div class="hero-grid">
@@ -265,7 +266,7 @@ def home():
               </div>
             </div>
             <div class="portrait reveal" style="--d:.12s">
-              <img src="./src/images/portrait.jpg" alt="Portrait of Seohyun Lee" width="720" height="864" />
+              <img src="./src/images/avatar.jpg" alt="Portrait of Seohyun Lee" width="460" height="460" />
               <a class="float f2" href="/pages/publications.html#videogps" style="text-decoration:none"><span class="logo" style="background:var(--grad);color:#0a0b12" aria-hidden="true">AI</span><span>VideoGPS<small>AAAI 2027</small></span></a>
               <a class="float f1" href="/pages/awards.html" style="text-decoration:none"><span class="logo" style="background:linear-gradient(135deg,#ffc46b,#ff9f6b);color:#1a1206" aria-hidden="true">{ICON['trophy']}</span><span>Best Paper Award<small>MedAGI @ MICCAI 2025</small></span></a>
             </div>
@@ -327,10 +328,10 @@ def home():
         </div>
       </section>
 
-      <section class="section" id="recent">
+      <section class="section" id="selected">
         <div class="wrap">
           <div class="section-head reveal">
-            <div><span class="eyebrow">Research</span><h2>Recent <em>publications</em></h2></div>
+            <div><span class="eyebrow">Research</span><h2>Selected <em>publications</em></h2><p class="section-sub">First-author and co-first-author works. <sup>*</sup> Equal contribution.</p></div>
             <a class="more-link" href="/pages/publications.html">All {len(PUBS)} works &rarr;</a>
           </div>
           <ul class="pub-grid">
