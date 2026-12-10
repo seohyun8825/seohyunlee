@@ -3,113 +3,110 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Awards - Seohyun Lee</title>
-    <meta name="description" content="Seohyun Lee - Awards" />
-    <meta property="og:title" content="Awards - Seohyun Lee" />
-    <meta property="og:description" content="Seohyun Lee's awards and achievements" />
+    <title>Awards | Seohyun Lee</title>
+    <meta name="description" content="Awards and honors of Seohyun Lee, including the Best Paper Award at the MedAGI Workshop @ MICCAI 2025." />
+    <meta property="og:title" content="Awards | Seohyun Lee" />
+    <meta property="og:description" content="Awards and honors of Seohyun Lee, including the Best Paper Award at the MedAGI Workshop @ MICCAI 2025." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="a.jpg" />
-    <meta name="theme-color" content="#0d0f17" />
-    <link rel="icon" href="../src/images/a.jpg" />
+    <meta property="og:url" content="https://www.seohyunleee.com/" />
+    <meta property="og:image" content="https://www.seohyunleee.com/src/images/og.jpg" />
+    <meta name="theme-color" content="#07080e" />
+    <link rel="icon" type="image/png" href="../src/images/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles.css?v=6" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css?v=7" />
   </head>
   <body>
-    <canvas id="bg"></canvas>
+    <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+    <canvas id="bg" aria-hidden="true"></canvas>
 
     <header class="site-header">
-      <nav>
-        <a href="/" class="nav-link">About</a>
-        <a href="/pages/publications" class="nav-link">Publications</a>
-        <a href="/pages/awards" class="nav-link active">Awards</a>
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="/"><img src="../src/images/favicon.png" alt="" width="30" height="30" /><span>Seohyun Lee</span></a>
+        <div class="nav-links"><a href="/" class="nav-link">About</a><a href="/pages/publications.html" class="nav-link">Publications</a><a href="/pages/awards.html" class="nav-link active" aria-current="page">Awards</a><a href="/cv.pdf" class="nav-link cv" target="_blank" rel="noopener">CV</a></div>
       </nav>
     </header>
 
     <main id="app">
-      <!-- Awards Page -->
-      <div class="page active" id="awards-page">
-        <section class="page-content">
-          <h1>Awards</h1>
-          <ul class="awards-list">
-            <li class="award">
-              <div class="award-image certificate">
-                <img src="../src/images/awards/medagi-best-paper.png" alt="MedAGI 2025 Best Paper Award certificate" />
-              </div>
-              <div class="award-content">
-                <h3>Best Paper Award</h3>
-                <p class="meta">MedAGI 2025 Workshop @ MICCAI 2025 - for DR.SIMON: Domain-wise Rewrite for Segment-Informed Medical Oversight Network</p>
-                <p><a href="https://drsimon-rewrite.github.io/" target="_blank" rel="noopener">Project Page</a></p>
-              </div>
-            </li>
-            <li class="award">
-              <div class="award-image">
-                <img src="../src/images/awards/innovators.jpg" alt="LLM Innovators Challenge" />
-              </div>
-              <div class="award-content">
-                <h3>First Place Winner</h3>
-                <p class="meta">LLM Innovators Challenge 2024 (KU × Upstage) — 1st (KRW 10M Prize), out of 56 teams</p>
-                <p><a href="https://github.com/llm-Innovation-Challenge/ChnoAI-api" target="_blank" rel="noopener">
-                  <svg class="github-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                  </svg>
-                  GitHub
-                </a></p>
+      <section class="page-hero">
+        <div class="wrap">
+          <span class="eyebrow reveal">Recognition</span>
+          <h1 class="reveal" style="--d:.05s">Awards <em class="grad-text">&amp; honors</em></h1>
+          <p class="reveal" style="--d:.1s">Paper awards and competition wins.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <ul class="award-grid">
+            <li class="award card reveal" style="--d:0.00s">
+              <button class="award-fig contain" type="button" data-zoom data-caption="Best Paper Award &middot; MedAGI Workshop @ MICCAI 2025" aria-label="Enlarge image: MedAGI Workshop @ MICCAI 2025">
+                <img src="../src/images/awards/medagi-best-paper.png" alt="Best Paper Award, MedAGI Workshop @ MICCAI 2025" loading="lazy" />
+              </button>
+              <div class="award-body">
+                <span class="award-rank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg>Best Paper Award</span>
+                <h3>MedAGI Workshop @ MICCAI 2025</h3>
+                <p>Awarded for <em>DR.SIMON: Domain-wise Rewrite for Segment-Informed Medical Oversight Network</em> (oral presentation).</p>
+                <time>Oct 2025</time>
+              <div class="links"><a href="https://drsimon-rewrite.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Project</a></div>
               </div>
             </li>
-            <li class="award">
-              <div class="award-image">
-                <img src="../src/images/awards/ambientai.png" alt="Ambient AI Competition" />
-              </div>
-              <div class="award-content">
-                <h3>First Place Winner</h3>
-                <p class="meta">Ambient AI Competition 2024, Seoul National University</p>
-                <p><a href="https://github.com/seohyun8825/NIKESolo-Ambient-AI-" target="_blank" rel="noopener">
-                  <svg class="github-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                  </svg>
-                  GitHub
-                </a></p>
+            <li class="award card reveal" style="--d:0.06s">
+              <button class="award-fig" type="button" data-zoom data-caption="1st Place &middot; LLM Innovators Challenge 2024" aria-label="Enlarge image: LLM Innovators Challenge 2024">
+                <img src="../src/images/awards/innovators.jpg" alt="1st Place, LLM Innovators Challenge 2024" loading="lazy" />
+              </button>
+              <div class="award-body">
+                <span class="award-rank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg>1st Place</span>
+                <h3>LLM Innovators Challenge 2024</h3>
+                <p>Korea University &times; Upstage. First place out of 56 teams, with a KRW 10M prize.</p>
+                <time>Nov 2024</time>
+              <div class="links"><a href="https://github.com/llm-Innovation-Challenge/ChnoAI-api" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.36-1.2-3.36-1.2-.46-1.2-1.13-1.52-1.13-1.52-.92-.65.07-.64.07-.64 1.02.07 1.56 1.06 1.56 1.06.9 1.58 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.33.1-2.76 0 0 .84-.28 2.75 1.05A9.2 9.2 0 0 1 12 7.07c.85 0 1.7.12 2.5.34 1.9-1.33 2.74-1.05 2.74-1.05.56 1.43.21 2.51.11 2.76.64.72 1.02 1.64 1.02 2.76 0 3.93-2.34 4.8-4.57 5.05.36.32.68.95.68 1.92 0 1.38-.01 2.49-.01 2.83 0 .27.18.6.69.49A10.04 10.04 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>Code</a></div>
               </div>
             </li>
-            <li class="award">
-              <div class="award-image">
-                <img src="../src/images/awards/kuaiposter.jpg" alt="KU AI Forum Poster" />
+            <li class="award card reveal" style="--d:0.00s">
+              <button class="award-fig contain" type="button" data-zoom data-caption="1st Place &middot; Ambient AI Competition" aria-label="Enlarge image: Ambient AI Competition">
+                <img src="../src/images/awards/ambientai.png" alt="1st Place, Ambient AI Competition" loading="lazy" />
+              </button>
+              <div class="award-body">
+                <span class="award-rank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg>1st Place</span>
+                <h3>Ambient AI Competition</h3>
+                <p>Seoul National University. Developed an assistive model on a Google Coral board for visually impaired hikers.</p>
+                <time>2024</time>
+              <div class="links"><a href="https://github.com/seohyun8825/NIKESolo-Ambient-AI-" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.36-1.2-3.36-1.2-.46-1.2-1.13-1.52-1.13-1.52-.92-.65.07-.64.07-.64 1.02.07 1.56 1.06 1.56 1.06.9 1.58 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.33.1-2.76 0 0 .84-.28 2.75 1.05A9.2 9.2 0 0 1 12 7.07c.85 0 1.7.12 2.5.34 1.9-1.33 2.74-1.05 2.74-1.05.56 1.43.21 2.51.11 2.76.64.72 1.02 1.64 1.02 2.76 0 3.93-2.34 4.8-4.57 5.05.36.32.68.95.68 1.92 0 1.38-.01 2.49-.01 2.83 0 .27.18.6.69.49A10.04 10.04 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>Code</a></div>
               </div>
-              <div class="award-content">
-                <h3>First Place Winner</h3>
-                <p class="meta">KU AI Forum Poster Presentation 2024</p>
+            </li>
+            <li class="award card reveal" style="--d:0.06s">
+              <button class="award-fig" type="button" data-zoom data-caption="1st Place &middot; KU AI Forum Poster Presentation" aria-label="Enlarge image: KU AI Forum Poster Presentation">
+                <img src="../src/images/awards/kuaiposter.jpg" alt="1st Place, KU AI Forum Poster Presentation" loading="lazy" />
+              </button>
+              <div class="award-body">
+                <span class="award-rank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg>1st Place</span>
+                <h3>KU AI Forum Poster Presentation</h3>
+                <p>Korea University AI Forum poster session.</p>
+                <time>2024</time>
               </div>
             </li>
           </ul>
-        </section>
-      </div>
-
-      <footer class="footer">
-        <div class="contact">
-          <p> seohyunlee@kaist.ac.kr</p>
         </div>
-        <p>© <span id="year"></span> Seohyun Lee • All rights reserved.</p>
-      </footer>
+      </section>
     </main>
 
-    <!-- Background music (default muted; enable via the toggle) -->
-    <audio id="bg-audio" src="../src/media/luxury.mp3" preload="auto" loop></audio>
-    <div class="audio-controls" role="group" aria-label="Background audio controls">
-      <button id="audio-toggle" class="audio-toggle" aria-pressed="false" aria-label="Toggle background music" title="Toggle background music">
-        <!-- Speaker ON icon -->
-        <svg class="icon icon-on" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm12.5 3c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03zm2.5 0c0 3.04-1.7 5.64-4.2 6.92l-.8-1.46C15.58 16.8 17 14.61 17 12s-1.42-4.8-3.99-5.46l.79-1.46C18.29 6.36 20 8.96 20 12z"/>
-        </svg>
-        <!-- Speaker OFF icon -->
-        <svg class="icon icon-off" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.48 2.48c.01-.22.02-.44.02-.66zm-2.5 4.03c1.48-.74 2.5-2.26 2.5-4.03 0-.22-.01-.44-.04-.65L14 13.31v2.72zM3.41 1.86L2 3.27 7.73 9H3v6h4l5 4v-6.73l4.25 4.25c-.9.86-1.97 1.53-3.2 1.9l-.8-1.46c.89-.44 1.64-1.08 2.2-1.86L3.41 1.86zM14 5l-2-.01v4.28L14 11V5zM19 3l-3.19 3.19 1.41 1.41L20.41 4.4 19 3zM20.41 19.59 18.99 21l-3.2-3.2 1.42-1.41 3.2 3.2z"/>
-        </svg>
+    <footer class="footer">
+      <div class="wrap">
+        <p>&copy; <span id="year">2026</span> Seohyun Lee</p>
+        <p><a href="mailto:seohyunlee@kaist.ac.kr">seohyunlee@kaist.ac.kr</a></p>
+      </div>
+    </footer>
+
+    <audio id="bg-audio" src="../src/media/luxury.mp3" preload="none" loop></audio>
+    <div class="audio-controls">
+      <button id="audio-toggle" class="audio-toggle off" type="button" aria-pressed="false" aria-label="Toggle background music" title="Toggle background music">
+        <svg class="icon icon-on" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm12.5 3c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        <svg class="icon icon-off" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 4v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg>
       </button>
     </div>
 
-    <!-- Cache-bust to ensure latest JS loads -->
-    <script src="../scripts/script-common.js?v=2"></script>
+    <script src="../scripts/site.js?v=1"></script>
   </body>
-  </html>
+</html>

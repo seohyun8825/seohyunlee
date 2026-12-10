@@ -26,3 +26,11 @@ npm install
 ```bash
 npm run deploy-simple
 ```
+
+## Editing content
+
+Pages are generated from one data block. Edit `tools/build.py` (publications, awards, experience), then run:
+
+```bash
+python3 tools/build.py
+```
