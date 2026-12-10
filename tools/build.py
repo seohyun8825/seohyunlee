@@ -65,7 +65,7 @@ PUBS = [
          authors_html='Main contributor, LG AI Research',
          links=[('Video', 'Video', 'https://www.youtube.com/watch?v=EGzIMo4AizA&t=1323s')]),
 ]
-GROUPS = [('pub', 'Conference &amp; Workshop Papers'), ('review', 'Under Review'), ('talk', 'Technical Contribution')]
+GROUPS = [('pub', 'Publications'), ('review', 'Under Review'), ('talk', 'Technical Contribution')]
 
 
 def authors_html(p):
