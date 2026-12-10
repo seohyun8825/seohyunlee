@@ -6,7 +6,7 @@ import html
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
-CSS_V, JS_V = 12, 2
+CSS_V, JS_V = 13, 2
 
 ICON = {
     'arXiv': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
@@ -31,7 +31,7 @@ PUBS = [
          authors='Ji Soo Lee, Jinyoung Park, Seohyun Lee, Jongha Kim, Joonmyung Choi, Jinsung Yoon, Hyunwoo J. Kim',
          links=[('arXiv', 'arXiv', 'https://arxiv.org/abs/2608.26684'), ('Code', 'Code', 'https://github.com/mlvlab/VideoEcho-R1')]),
     dict(id='videosearchr1', name='VideoSearch-R1', rest='Iterative Video Retrieval and Reasoning via Soft Query Refinement',
-         venue='ECCV 2026', group='pub', first=True, img='videosearchr1.png?v=2',
+         venue='ECCV 2026', group='pub', first=True, img='videosearchr1.png?v=2', tags=['Oral &middot; Video4Real Workshop @ ECCV 2026'],
          authors='Seohyun Lee*, Seoung Choi*, Dohwan Ko*, Jongha Kim, Hyunwoo J. Kim',
          links=[('arXiv', 'arXiv', 'https://arxiv.org/abs/2607.00446'), ('Code', 'Code', 'https://github.com/mlvlab/VideoSearch-R1'), ('Project', 'Project', 'https://mlvlab.github.io/VideoSearch-R1/')]),
     dict(id='moegrpo', name='MoE-GRPO', rest='Optimizing Mixture-of-Experts via Reinforcement Learning in Vision-Language Models',
@@ -40,7 +40,7 @@ PUBS = [
          links=[('arXiv', 'arXiv', 'https://arxiv.org/abs/2603.24984'), ('Code', 'Code', 'https://github.com/mlvlab/MoE-GRPO'),
                 ('Paper', 'Paper', 'https://openaccess.thecvf.com/content/CVPR2026/html/Ko_MoE-GRPO_Optimizing_Mixture-of-Experts_via_Reinforcement_Learning_in_Vision-Language_Models_CVPR_2026_paper.html')]),
     dict(id='drsimon', name='DR.SIMON', rest='Domain-wise Rewrite for Segment-Informed Medical Oversight Network',
-         venue='MedAGI Workshop @ MICCAI 2025', badge='MICCAI Workshop 2025', group='pub', first=True, img='drsimon.png', tags=['Oral', 'Best Paper Award'],
+         venue='MedAGI Workshop @ MICCAI 2025', group='pub', first=True, img='drsimon.png', tags=['Oral', 'Best Paper Award'],
          authors='Seohyun Lee, Suhyun Choe, Jaeha Choi, Jin Won Lee',
          links=[('Paper', 'Paper', 'https://doi.org/10.1007/978-3-032-07845-2_10'), ('Code', 'Code', 'https://github.com/drsimon-rewrite/DR.SIMON'), ('Project', 'Project', 'https://drsimon-rewrite.github.io/')]),
     dict(id='odpg', name='ODPG', rest='Outfitting Diffusion with Pose-Guided Conditions',
@@ -89,13 +89,8 @@ COLLAB = {
 
 
 def badge(venue, group='pub'):
-    if group == 'review':
-        return '<span class="badge review">Under Review</span>'
-    if group == 'talk':
-        return f'<span class="badge talk">{venue}</span>'
-    name, _, year = venue.rpartition(' ')
-    cls = VENUE_CLS.get(name.split(' ')[0], '')
-    return f'<span class="badge {cls}">{name} <span>{year}</span></span>'.replace('badge "', 'badge"')
+    cls = {'review': ' review', 'talk': ' talk'}.get(group, '')
+    return f'<span class="badge{cls}">{"Under Review" if group == "review" else venue}</span>'
 
 
 def pub_card(p, root):
@@ -109,21 +104,19 @@ def pub_card(p, root):
         inner = f'<img src="{base}{imgs[0]}" alt="{alt}" loading="lazy" />'
         slides = ''
     cls = 'pub-fig' + (' dark' if p.get('dark') else '')
-    venue = 'Under review' if p['group'] == 'review' else p['venue']
-    venue += ''.join(f' &middot; <em>{t}</em>' for t in p.get('tags', []))
+    tags = badge(p['venue'], p['group']) + ''.join(f'<span class="badge award">{t}</span>' for t in p.get('tags', []))
     data_tags = ' '.join(filter(None, ['all', p['group'], 'first' if p['first'] else '']))
     collab = f'\n              <p class="collab">In collaboration with {COLLAB[p["collab"]]}</p>' if p.get('collab') else ''
     links = ''.join(f'<a href="{html.escape(u)}" target="_blank" rel="noopener">{ICON[k]}{t}</a>' for k, t, u in p['links'])
     links = f'\n              <div class="links">{links}</div>' if links else ''
     return f"""          <li class="pub reveal" id="{p['id']}" data-tags="{data_tags}">
             <div class="pub-visual">
-              {badge(p.get('badge', p['venue']), p['group'])}
               <button class="{cls}" type="button" data-zoom{slides} data-caption="{html.escape(p['name'])}: {html.escape(p['rest'])}" aria-label="Enlarge figure: {html.escape(p['name'])}">{inner}</button>
             </div>
             <div class="pub-body">
+              <div class="pub-tags">{tags}</div>
               <h3>{html.escape(p['name'])}: {html.escape(p['rest'])}</h3>
-              <p class="authors">{authors_html(p)}</p>
-              <p class="venue-line">{venue}</p>{collab}{links}
+              <p class="authors">{authors_html(p)}</p>{collab}{links}
             </div>
           </li>"""
 
@@ -162,7 +155,7 @@ def page(title, desc, active, root, body):
     <link rel="icon" type="image/png" href="{root}src/images/favicon.png?v=2" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="{root}styles.css?v={CSS_V}" />
   </head>
   <body>
@@ -254,7 +247,7 @@ def tl_cols():
 def home():
     root = './'
     selected = '\n'.join(pub_card(p, root) for p in PUBS if p['first'])
-    venues = ''.join(f'<li>{badge(v)}</li>' for v in ['AAAI 2027', 'NeurIPS 2026', 'ECCV 2026', 'CVPR 2026', 'MICCAI Workshop 2025', 'VISAPP 2025'])
+    venues = ''.join(f'<li>{badge(v)}</li>' for v in ['AAAI 2027', 'NeurIPS 2026', 'ECCV 2026', 'ECCV Workshop 2026', 'CVPR 2026', 'MICCAI Workshop 2025', 'VISAPP 2025'])
     body = f'''      <section class="hero">
         <div class="wrap">
           <div class="hero-grid">
