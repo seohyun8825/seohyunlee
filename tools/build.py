@@ -76,7 +76,7 @@ NEWS = [
     ('Oct 2026', 'preprint', 'Preprints of <a href="https://arxiv.org/abs/2610.27911" target="_blank" rel="noopener">MMEnterprise-Bench</a> and <a href="https://arxiv.org/abs/2610.34722" target="_blank" rel="noopener">CEPO</a> are out on arXiv.'),
     ('Sep 2026', 'paper', '<a href="https://arxiv.org/abs/2608.26684" target="_blank" rel="noopener">Reason in the Words You Speak</a> was accepted to <b>NeurIPS 2026</b>.'),
     ('Jul 2026', 'paper', '<a href="https://mlvlab.github.io/VideoSearch-R1/" target="_blank" rel="noopener">VideoSearch-R1</a> was accepted to <b>ECCV 2026</b>.'),
-    ('Mar 2026', 'career', 'Started my integrated M.S./Ph.D. at <b>KAIST</b>, in the MLV Lab.'),
+    ('Mar 2026', 'career', 'Started my master&rsquo;s at <b>KAIST</b>, in the MLV Lab.'),
     ('Feb 2026', 'paper', '<a href="https://arxiv.org/abs/2603.24984" target="_blank" rel="noopener">MoE-GRPO</a> was accepted to <b>CVPR 2026</b>.'),
     ('Oct 2025', 'award', '<a href="https://drsimon-rewrite.github.io/" target="_blank" rel="noopener">DR.SIMON</a> received the <b>Best Paper Award</b> at the MedAGI Workshop @ MICCAI 2025.'),
 ]
