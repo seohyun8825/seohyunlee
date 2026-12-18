@@ -6,7 +6,7 @@ import html
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
-CSS_V, JS_V = 14, 2
+CSS_V, JS_V = 15, 2
 
 ICON = {
     'arXiv': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
@@ -22,10 +22,14 @@ ICON = {
 
 ME = 'Seohyun Lee'
 PUBS = [
+    dict(id='cepo', name='CEPO', rest='A General Framework for Improving Prompt Optimization in Multi-Agent Systems',
+         venue='ICLR 2027', group='pub', first=True, collab='Google Cloud AI', img='cepo.webp',
+         authors='Jongha Kim*, Seohyun Lee*, Jonathan Minho Chung, Jinsung Yoon, Hyunwoo J. Kim',
+         links=[('arXiv', 'arXiv', 'https://arxiv.org/abs/2610.34722'), ('Project', 'Project', 'https://mlv.kaist.ac.kr/CEPO/')]),
     dict(id='videogps', name='VideoGPS', rest='Navigating an Agent-Readable Video Map for Long-Video QA',
          venue='AAAI 2027', group='pub', first=True, collab='Hanwha Vision', img='videogps.webp',
          authors='Seohyun Lee*, Joonmyung Choi*, Seoung Choi, Jonathan Minho Chung, Chahyeon Kim, Sanghyeok Lee, Heera Kim, Nuri Kim, Hyunwoo J. Kim',
-         links=[('Code', 'Code (coming soon)', 'https://github.com/mlvlab/VideoGPS')]),
+         links=[('Project', 'Project', 'https://mlv.kaist.ac.kr/VideoGPS/'), ('Code', 'Code (coming soon)', 'https://github.com/mlvlab/VideoGPS')]),
     dict(id='videoecho', name='Reason in the Words You Speak', rest='Idiolectal Paraphrasing Off-Policy Traces for Reasoning Distillation in VideoLLMs',
          venue='NeurIPS 2026', group='pub', first=False, collab='Google Cloud AI', img='videoecho.webp',
          authors='Ji Soo Lee, Jinyoung Park, Seohyun Lee, Jongha Kim, Joonmyung Choi, Jinsung Yoon, Hyunwoo J. Kim',
@@ -51,21 +55,31 @@ PUBS = [
     dict(id='videofoundry', name='VideoFoundry', rest='A Self-Evolving Agentic Data Engine for Scalable Video Collection and Annotation',
          venue='Under Review', group='review', first=True, collab='Hanwha Vision', img='videofoundry.webp',
          authors='Seohyun Lee*, Dohwan Ko*, Jihwan Park, Jinyoung Park, Sihyeon Kim, Joonmyung Choi, Jaewon Chu, Heera Kim, Nuri Kim, Hyunwoo J. Kim',
-         links=[]),
+         links=[('arXiv', 'arXiv', 'https://arxiv.org/abs/2612.26190'), ('Project', 'Project', 'https://mlv.kaist.ac.kr/VideoFoundry/')]),
     dict(id='mmenterprise', name='MMEnterprise-Bench', rest='Evaluating Enterprise Agents over Evolving Multimodal Records',
          venue='Under Review', group='review', first=True, img='mmenterprise.webp',
          authors='Seohyun Lee*, Jongha Kim*, Dohwan Ko, Ji Soo Lee, Seoung Choi, Jayun Koo, Hyunwoo J. Kim',
          links=[('arXiv', 'arXiv', 'https://arxiv.org/abs/2610.27911'), ('Code', 'Code', 'https://github.com/mlvlab/MMEnterprise-Bench')]),
-    dict(id='cepo', name='CEPO', rest='Coordinator-Executor Prompt Optimization for Multi-Agent Document Understanding',
-         venue='Under Review', group='review', first=True, collab='Google Cloud AI', img='cepo.webp',
-         authors='Jongha Kim*, Seohyun Lee*, Jonathan Minho Chung, Jinsung Yoon, Hyunwoo J. Kim',
-         links=[('arXiv', 'arXiv', 'https://arxiv.org/abs/2610.34722'), ('Project', 'Project', 'https://mlvlab.github.io/CEPO/')]),
     dict(id='exaone', name='EXAONE 4.0 VL', rest='Vision-Language Foundation Model for Enterprise AI Agent',
          venue='LG AI Talk Concert 2025', group='talk', first=False, img='exaone.png', dark=True,
          authors_html='Main contributor, LG AI Research',
          links=[('Video', 'Video', 'https://www.youtube.com/watch?v=EGzIMo4AizA&t=1323s')]),
 ]
 GROUPS = [('pub', 'Publications'), ('review', 'Under Review'), ('talk', 'Technical Contribution')]
+
+
+NEWS = [
+    ('Dec 2026', '<a href="https://arxiv.org/abs/2610.34722" target="_blank" rel="noopener">CEPO</a> was accepted to <b>ICLR 2027</b>.'),
+    ('Dec 2026', 'The <a href="https://arxiv.org/abs/2612.26190" target="_blank" rel="noopener">VideoFoundry</a> preprint is out on arXiv.'),
+    ('Nov 2026', '<a href="https://mlv.kaist.ac.kr/VideoGPS/" target="_blank" rel="noopener">VideoGPS</a> was accepted to <b>AAAI 2027</b>.'),
+    ('Nov 2026', 'Started a research internship at <b>NAVER Cloud</b>.'),
+    ('Oct 2026', 'Preprints of <a href="https://arxiv.org/abs/2610.27911" target="_blank" rel="noopener">MMEnterprise-Bench</a> and <a href="https://arxiv.org/abs/2610.34722" target="_blank" rel="noopener">CEPO</a> are out on arXiv.'),
+    ('Sep 2026', '<a href="https://arxiv.org/abs/2608.26684" target="_blank" rel="noopener">Reason in the Words You Speak</a> was accepted to <b>NeurIPS 2026</b>.'),
+    ('Jul 2026', '<a href="https://mlvlab.github.io/VideoSearch-R1/" target="_blank" rel="noopener">VideoSearch-R1</a> was accepted to <b>ECCV 2026</b>.'),
+    ('Mar 2026', 'Started my integrated M.S./Ph.D. at <b>KAIST</b>, in the MLV Lab.'),
+    ('Feb 2026', '<a href="https://arxiv.org/abs/2603.24984" target="_blank" rel="noopener">MoE-GRPO</a> was accepted to <b>CVPR 2026</b>.'),
+    ('Oct 2025', '<a href="https://drsimon-rewrite.github.io/" target="_blank" rel="noopener">DR.SIMON</a> received the <b>Best Paper Award</b> at the MedAGI Workshop @ MICCAI 2025.'),
+]
 
 
 def authors_html(p):
@@ -185,60 +199,51 @@ def page(title, desc, active, root, body):
 '''
 
 
-EXPERIENCE = '''<li class="tl-item card reveal">
-                  <img class="logo-img wordmark" src="/src/images/naver-cloud.png" alt="" width="138" height="44" />
-                  <div class="tl-body">
-                    <div class="tl-top"><b>NAVER Cloud<span class="now">Now</span></b><time>Nov 2026 &ndash; Present</time></div>
-                    <p class="tl-role">Research Intern</p>
-                    <p class="tl-desc">Advised by <a class="prose-link" href="https://taeoh-kim.github.io/" target="_blank" rel="noopener">Taeoh Kim</a>.</p>
-                  </div>
-                </li>
-                <li class="tl-item card reveal">
-                  <img class="logo-img wordmark" src="/src/images/lg-ai-research.png" alt="" width="138" height="44" />
-                  <div class="tl-body">
-                    <div class="tl-top"><b>LG AI Research</b><time>Mar 2025 &ndash; Aug 2025</time></div>
-                    <p class="tl-role">Intern, EXAONE-VL Post-Training Team</p>
-                    <p class="tl-desc">Worked on agentic data generation and supervised fine-tuning for EXAONE-VL.</p>
-                  </div>
-                </li>
-                <li class="tl-item card reveal">
-                  <img class="logo-img wordmark" src="/src/images/lg-ai-research.png" alt="" width="138" height="44" />
-                  <div class="tl-body">
-                    <div class="tl-top"><b>LG AI Research</b><time>Jan 2025 &ndash; Mar 2025</time></div>
-                    <p class="tl-role">Intern, Vision Lab, Deep Document Understanding Squad</p>
-                    <p class="tl-desc">Led development of an OCR model deployed in ChatEXAONE.</p>
-                  </div>
-                </li>'''
-EDUCATION = '''<li class="tl-item card reveal">
-                  <img class="logo-img seal" src="/src/images/kaist.png" alt="" width="44" height="44" />
-                  <div class="tl-body">
-                    <div class="tl-top"><b>KAIST</b><time>Mar 2026 &ndash; Present</time></div>
-                    <p class="tl-role">Integrated M.S./Ph.D., School of Computing</p>
-                    <p class="tl-desc"><a class="prose-link" href="https://mlv.kaist.ac.kr/" target="_blank" rel="noopener">MLV Lab</a>, advised by Prof. Hyunwoo J. Kim.</p>
-                  </div>
-                </li>
-                <li class="tl-item card reveal">
-                  <img class="logo-img seal" src="/src/images/korea-univ.png" alt="" width="44" height="44" />
-                  <div class="tl-body">
-                    <div class="tl-top"><b>Korea University</b><time>Feb 2026</time></div>
-                    <p class="tl-role">B.S., International Studies &amp; Computer Science</p>
-                    <p class="tl-desc">Double major.</p>
-                  </div>
-                </li>'''
+EXPERIENCE = [
+    dict(logo='naver-cloud.png', kind='wordmark', name='NAVER Cloud', now=True, when='Nov 2026 &ndash; Present', role='Research Intern',
+         desc='Advised by <a class="prose-link" href="https://taeoh-kim.github.io/" target="_blank" rel="noopener">Taeoh Kim</a>.'),
+    dict(logo='lg-ai-research.png', kind='wordmark', name='LG AI Research', when='Mar 2025 &ndash; Aug 2025', role='Intern, EXAONE-VL Post-Training Team',
+         desc='Worked on agentic data generation and supervised fine-tuning for EXAONE-VL.'),
+    dict(logo='lg-ai-research.png', kind='wordmark', name='LG AI Research', when='Jan 2025 &ndash; Mar 2025', role='Intern, Vision Lab, Deep Document Understanding Squad',
+         desc='Led development of an OCR model deployed in ChatEXAONE.'),
+]
+EDUCATION = [
+    dict(logo='kaist.png', kind='seal', name='KAIST', place='Daejeon, South Korea', when='Mar 2026 &ndash; Present', role='Integrated M.S./Ph.D., School of Computing',
+         desc='<a class="prose-link" href="https://mlv.kaist.ac.kr/" target="_blank" rel="noopener">MLV Lab</a>, advised by Prof. Hyunwoo J. Kim.'),
+    dict(logo='korea-univ.png', kind='seal', name='Korea University', place='Seoul, South Korea', when='Feb 2026', role='B.S., International Studies &amp; Computer Science',
+         desc='Double major.'),
+]
+
+
+def tl_rows(items):
+    out = []
+    for it in items:
+        w = 138 if it['kind'] == 'wordmark' else 44
+        now = '<span class="now">Now</span>' if it.get('now') else ''
+        place = f'<span class="tl-place">{it["place"]}</span>' if it.get('place') else ''
+        out.append(f'''<li class="tl-item">
+                <img class="logo-img {it['kind']}" src="/src/images/{it['logo']}" alt="" width="{w}" height="44" />
+                <div class="tl-body">
+                  <div class="tl-top"><div class="tl-name"><b>{it['name']}</b>{now}{place}</div><time>{it['when']}</time></div>
+                  <p class="tl-role">{it['role']}</p>
+                  <p class="tl-desc">{it['desc']}</p>
+                </div>
+              </li>''')
+    return '\n              '.join(out)
 
 
 def tl_cols():
-    return f'''          <div class="tl-cols">
-            <div class="tl-col">
-              <h3>Research Experience</h3>
-              <ul class="tl">
-                {EXPERIENCE}
+    return f'''          <div class="tl-stack">
+            <div class="tl-group reveal">
+              <h3>Education</h3>
+              <ul class="tl card">
+              {tl_rows(EDUCATION)}
               </ul>
             </div>
-            <div class="tl-col">
-              <h3>Education</h3>
-              <ul class="tl">
-                {EDUCATION}
+            <div class="tl-group reveal">
+              <h3>Research Experience</h3>
+              <ul class="tl card logos-wide">
+              {tl_rows(EXPERIENCE)}
               </ul>
             </div>
           </div>'''
@@ -247,14 +252,19 @@ def tl_cols():
 def home():
     root = './'
     selected = '\n'.join(pub_card(p, root) for p in PUBS if p['first'])
-    venues = ''.join(f'<li>{badge(v)}</li>' for v in ['AAAI 2027', 'NeurIPS 2026', 'ECCV 2026', 'ECCV Workshop 2026', 'CVPR 2026', 'MICCAI Workshop 2025', 'VISAPP 2025'])
+    news = '\n'.join(f'                <li><time>{d}</time><p>{t}</p></li>' for d, t in NEWS)
+    venues = ''.join(f'<li>{badge(v)}</li>' for v in ['ICLR 2027', 'AAAI 2027', 'NeurIPS 2026', 'ECCV 2026', 'ECCV Workshop 2026', 'CVPR 2026', 'MICCAI Workshop 2025', 'VISAPP 2025'])
     body = f'''      <section class="hero">
         <div class="wrap">
           <div class="hero-grid">
             <div class="hero-copy">
               <h1 class="reveal">Seohyun Lee</h1>
               <p class="role reveal">Integrated M.S./Ph.D. Student at <a href="https://mlv.kaist.ac.kr/" target="_blank" rel="noopener">KAIST MLV Lab</a> &nbsp;&middot;&nbsp; Research Intern at <a href="https://www.navercloudcorp.com/" target="_blank" rel="noopener">NAVER Cloud</a></p>
-              <p class="lead reveal">I build reliable vision-language models that reason, verify, and act across multimodal worlds.</p>
+              <div class="about reveal">
+                <p>I am an integrated M.S./Ph.D. student in the School of Computing at <strong>KAIST</strong>, advised by Prof.&nbsp;Hyunwoo&nbsp;J.&nbsp;Kim at the <a href="https://mlv.kaist.ac.kr/" target="_blank" rel="noopener">MLV&nbsp;Lab</a>. I am currently a research intern at <strong>NAVER&nbsp;Cloud</strong>, where I am advised by <a href="https://taeoh-kim.github.io/" target="_blank" rel="noopener">Taeoh&nbsp;Kim</a>.</p>
+                <p>Previously, I interned at <a href="https://www.lgresearch.ai/" target="_blank" rel="noopener">LG&nbsp;AI&nbsp;Research</a> in the Vision Lab&rsquo;s Deep Document Understanding Squad and the EXAONE-VL Post-Training Team. I received my B.S. from Korea&nbsp;University with a double major in International Studies and Computer Science, where I explored AGI and generative models through KUBIG, the Data Science &amp; AI society, under the guidance of Prof.&nbsp;Sungbin&nbsp;Lim.</p>
+                <p>My research interests lie in reliable vision-language models for video understanding, multimodal reasoning, and agentic interaction. I am especially interested in post-training, inference-time reasoning, and multimodal retrieval for enabling models to reason, verify, and adapt across multimodal environments.</p>
+              </div>
               <div class="cta-row reveal">
                 <a class="button primary" href="/pages/publications.html">Publications {ICON['arrow']}</a>
                 <a class="button" href="/cv.pdf" target="_blank" rel="noopener">{ICON['cv']} CV</a>
@@ -274,14 +284,14 @@ def home():
         </div>
       </section>
 
-      <section class="section band" id="about">
+      <section class="section band" id="news">
         <div class="wrap">
-          <div class="section-head reveal"><h2>About</h2></div>
+          <div class="section-head reveal"><h2>News</h2></div>
           <div class="about-grid">
-            <div class="bio card reveal">
-              <p>I am an integrated M.S./Ph.D. student in the School of Computing at <strong>KAIST</strong>, advised by Prof.&nbsp;Hyunwoo&nbsp;J.&nbsp;Kim at the <a href="https://mlv.kaist.ac.kr/" target="_blank" rel="noopener">MLV&nbsp;Lab</a>. I am currently a research intern at <strong>NAVER&nbsp;Cloud</strong>, where I am advised by <a href="https://taeoh-kim.github.io/" target="_blank" rel="noopener">Taeoh&nbsp;Kim</a>.</p>
-              <p>Previously, I interned at <a href="https://www.lgresearch.ai/" target="_blank" rel="noopener">LG&nbsp;AI&nbsp;Research</a> in the Vision Lab&rsquo;s Deep Document Understanding Squad and the EXAONE-VL Post-Training Team. I received my B.S. from Korea&nbsp;University with a double major in International Studies and Computer Science, where I explored AGI and generative models through KUBIG, the Data Science &amp; AI society, under the guidance of Prof.&nbsp;Sungbin&nbsp;Lim.</p>
-              <p>My research interests lie in reliable vision-language models for video understanding, multimodal reasoning, and agentic interaction. I am especially interested in post-training, inference-time reasoning, and multimodal retrieval for enabling models to reason, verify, and adapt across multimodal environments.</p>
+            <div class="news card reveal">
+              <ul class="news-list">
+{news}
+              </ul>
             </div>
             <div class="interests card reveal">
               <h3>Research Interests</h3>
@@ -348,7 +358,7 @@ def publications():
         <div class="wrap">{groups}
         </div>
       </section>'''
-    return page('Publications | Seohyun Lee', 'Publications and preprints by Seohyun Lee: VideoGPS (AAAI 2027), VideoSearch-R1 (ECCV 2026), MoE-GRPO (CVPR 2026), and more.', 'publications', root, body)
+    return page('Publications | Seohyun Lee', 'Publications and preprints by Seohyun Lee: CEPO (ICLR 2027), VideoGPS (AAAI 2027), VideoSearch-R1 (ECCV 2026), MoE-GRPO (CVPR 2026), and more.', 'publications', root, body)
 
 
 AWARDS = [
