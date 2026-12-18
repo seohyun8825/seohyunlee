@@ -6,7 +6,7 @@ import html
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
-CSS_V, JS_V = 15, 2
+CSS_V, JS_V = 16, 2
 
 ICON = {
     'arXiv': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
@@ -69,17 +69,18 @@ GROUPS = [('pub', 'Publications'), ('review', 'Under Review'), ('talk', 'Technic
 
 
 NEWS = [
-    ('Dec 2026', '<a href="https://arxiv.org/abs/2610.34722" target="_blank" rel="noopener">CEPO</a> was accepted to <b>ICLR 2027</b>.'),
-    ('Dec 2026', 'The <a href="https://arxiv.org/abs/2612.26190" target="_blank" rel="noopener">VideoFoundry</a> preprint is out on arXiv.'),
-    ('Nov 2026', '<a href="https://mlv.kaist.ac.kr/VideoGPS/" target="_blank" rel="noopener">VideoGPS</a> was accepted to <b>AAAI 2027</b>.'),
-    ('Nov 2026', 'Started a research internship at <b>NAVER Cloud</b>.'),
-    ('Oct 2026', 'Preprints of <a href="https://arxiv.org/abs/2610.27911" target="_blank" rel="noopener">MMEnterprise-Bench</a> and <a href="https://arxiv.org/abs/2610.34722" target="_blank" rel="noopener">CEPO</a> are out on arXiv.'),
-    ('Sep 2026', '<a href="https://arxiv.org/abs/2608.26684" target="_blank" rel="noopener">Reason in the Words You Speak</a> was accepted to <b>NeurIPS 2026</b>.'),
-    ('Jul 2026', '<a href="https://mlvlab.github.io/VideoSearch-R1/" target="_blank" rel="noopener">VideoSearch-R1</a> was accepted to <b>ECCV 2026</b>.'),
-    ('Mar 2026', 'Started my integrated M.S./Ph.D. at <b>KAIST</b>, in the MLV Lab.'),
-    ('Feb 2026', '<a href="https://arxiv.org/abs/2603.24984" target="_blank" rel="noopener">MoE-GRPO</a> was accepted to <b>CVPR 2026</b>.'),
-    ('Oct 2025', '<a href="https://drsimon-rewrite.github.io/" target="_blank" rel="noopener">DR.SIMON</a> received the <b>Best Paper Award</b> at the MedAGI Workshop @ MICCAI 2025.'),
+    ('Dec 2026', 'paper', '<a href="https://arxiv.org/abs/2610.34722" target="_blank" rel="noopener">CEPO</a> was accepted to <b>ICLR 2027</b>.'),
+    ('Dec 2026', 'preprint', 'The <a href="https://arxiv.org/abs/2612.26190" target="_blank" rel="noopener">VideoFoundry</a> preprint is out on arXiv.'),
+    ('Nov 2026', 'paper', '<a href="https://mlv.kaist.ac.kr/VideoGPS/" target="_blank" rel="noopener">VideoGPS</a> was accepted to <b>AAAI 2027</b>.'),
+    ('Nov 2026', 'career', 'Started a research internship at <b>NAVER Cloud</b>.'),
+    ('Oct 2026', 'preprint', 'Preprints of <a href="https://arxiv.org/abs/2610.27911" target="_blank" rel="noopener">MMEnterprise-Bench</a> and <a href="https://arxiv.org/abs/2610.34722" target="_blank" rel="noopener">CEPO</a> are out on arXiv.'),
+    ('Sep 2026', 'paper', '<a href="https://arxiv.org/abs/2608.26684" target="_blank" rel="noopener">Reason in the Words You Speak</a> was accepted to <b>NeurIPS 2026</b>.'),
+    ('Jul 2026', 'paper', '<a href="https://mlvlab.github.io/VideoSearch-R1/" target="_blank" rel="noopener">VideoSearch-R1</a> was accepted to <b>ECCV 2026</b>.'),
+    ('Mar 2026', 'career', 'Started my integrated M.S./Ph.D. at <b>KAIST</b>, in the MLV Lab.'),
+    ('Feb 2026', 'paper', '<a href="https://arxiv.org/abs/2603.24984" target="_blank" rel="noopener">MoE-GRPO</a> was accepted to <b>CVPR 2026</b>.'),
+    ('Oct 2025', 'award', '<a href="https://drsimon-rewrite.github.io/" target="_blank" rel="noopener">DR.SIMON</a> received the <b>Best Paper Award</b> at the MedAGI Workshop @ MICCAI 2025.'),
 ]
+NEWS_TAG = {'paper': 'Accepted', 'preprint': 'Preprint', 'career': 'Career', 'award': 'Award'}
 
 
 def authors_html(p):
@@ -252,18 +253,18 @@ def tl_cols():
 def home():
     root = './'
     selected = '\n'.join(pub_card(p, root) for p in PUBS if p['first'])
-    news = '\n'.join(f'                <li><time>{d}</time><p>{t}</p></li>' for d, t in NEWS)
+    news = '\n'.join(f'              <li><time>{d}</time><span class="ntag {k}">{NEWS_TAG[k]}</span><p>{t}</p></li>' for d, k, t in NEWS)
     venues = ''.join(f'<li>{badge(v)}</li>' for v in ['ICLR 2027', 'AAAI 2027', 'NeurIPS 2026', 'ECCV 2026', 'ECCV Workshop 2026', 'CVPR 2026', 'MICCAI Workshop 2025', 'VISAPP 2025'])
     body = f'''      <section class="hero">
         <div class="wrap">
           <div class="hero-grid">
             <div class="hero-copy">
               <h1 class="reveal">Seohyun Lee</h1>
-              <p class="role reveal">Integrated M.S./Ph.D. Student at <a href="https://mlv.kaist.ac.kr/" target="_blank" rel="noopener">KAIST MLV Lab</a> &nbsp;&middot;&nbsp; Research Intern at <a href="https://www.navercloudcorp.com/" target="_blank" rel="noopener">NAVER Cloud</a></p>
+              <p class="role reveal"><span>Integrated M.S./Ph.D. Student at <a href="https://mlv.kaist.ac.kr/" target="_blank" rel="noopener">KAIST MLV Lab</a></span><span class="sep" aria-hidden="true">&middot;</span><span>Research Intern at <a href="https://www.navercloudcorp.com/" target="_blank" rel="noopener">NAVER Cloud</a></span></p>
               <div class="about reveal">
-                <p>I am an integrated M.S./Ph.D. student in the School of Computing at <strong>KAIST</strong>, advised by Prof.&nbsp;Hyunwoo&nbsp;J.&nbsp;Kim at the <a href="https://mlv.kaist.ac.kr/" target="_blank" rel="noopener">MLV&nbsp;Lab</a>. I am currently a research intern at <strong>NAVER&nbsp;Cloud</strong>, where I am advised by <a href="https://taeoh-kim.github.io/" target="_blank" rel="noopener">Taeoh&nbsp;Kim</a>.</p>
-                <p>Previously, I interned at <a href="https://www.lgresearch.ai/" target="_blank" rel="noopener">LG&nbsp;AI&nbsp;Research</a> in the Vision Lab&rsquo;s Deep Document Understanding Squad and the EXAONE-VL Post-Training Team. I received my B.S. from Korea&nbsp;University with a double major in International Studies and Computer Science, where I explored AGI and generative models through KUBIG, the Data Science &amp; AI society, under the guidance of Prof.&nbsp;Sungbin&nbsp;Lim.</p>
-                <p>My research interests lie in reliable vision-language models for video understanding, multimodal reasoning, and agentic interaction. I am especially interested in post-training, inference-time reasoning, and multimodal retrieval for enabling models to reason, verify, and adapt across multimodal environments.</p>
+                <p>I am an integrated M.S./Ph.D. student in the School of Computing at <strong class="org kaist">KAIST</strong>, advised by Prof.&nbsp;Hyunwoo&nbsp;J.&nbsp;Kim at the <a href="https://mlv.kaist.ac.kr/" target="_blank" rel="noopener">MLV&nbsp;Lab</a>. I am currently a research intern at <strong class="org naver">NAVER&nbsp;Cloud</strong>, where I am advised by <a href="https://taeoh-kim.github.io/" target="_blank" rel="noopener">Taeoh&nbsp;Kim</a>.</p>
+                <p>Previously, I interned at <a class="org lg" href="https://www.lgresearch.ai/" target="_blank" rel="noopener">LG&nbsp;AI&nbsp;Research</a> in the Vision Lab&rsquo;s Deep Document Understanding Squad and the EXAONE-VL Post-Training Team. I received my B.S. from <strong class="org ku">Korea&nbsp;University</strong> with a double major in International Studies and Computer Science, where I explored AGI and generative models through KUBIG, the Data Science &amp; AI society, under the guidance of Prof.&nbsp;Sungbin&nbsp;Lim.</p>
+                <p>My research interests lie in <span class="mk green">reliable vision-language models</span> for <span class="mk blue">video understanding</span>, <span class="mk violet">multimodal reasoning</span>, and <span class="mk amber">agentic interaction</span>. I am especially interested in <span class="mk green">post-training</span>, <span class="mk violet">inference-time reasoning</span>, and <span class="mk blue">multimodal retrieval</span> for enabling models to reason, verify, and adapt across multimodal environments.</p>
               </div>
               <div class="cta-row reveal">
                 <a class="button primary" href="/pages/publications.html">Publications {ICON['arrow']}</a>
@@ -273,9 +274,17 @@ def home():
                 </div>
               </div>
             </div>
-            <div class="portrait reveal">
-              <img src="./src/images/avatar.jpg" alt="Portrait of Seohyun Lee" width="460" height="460" />
-            </div>
+            <aside class="hero-side">
+              <div class="portrait reveal">
+                <img src="./src/images/avatar.jpg" alt="Portrait of Seohyun Lee" width="460" height="460" />
+              </div>
+              <div class="interests card reveal">
+                <h3>Research Interests</h3>
+                <div class="interest blue"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 5v14M17 5v14M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><div><b>Video understanding</b><span>Long-video QA, retrieval, and temporal reasoning.</span></div></div>
+                <div class="interest amber"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M2 13v2M22 13v2"/></svg></span><div><b>Agentic VLMs</b><span>Multi-agent workflows and prompt optimization.</span></div></div>
+                <div class="interest green"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><div><b>Reliable VLMs</b><span>Post-training and inference-time reasoning.</span></div></div>
+              </div>
+            </aside>
           </div>
           <div class="venues reveal">
             <span class="label">Published at</span>
@@ -287,18 +296,10 @@ def home():
       <section class="section band" id="news">
         <div class="wrap">
           <div class="section-head reveal"><h2>News</h2></div>
-          <div class="about-grid">
-            <div class="news card reveal">
-              <ul class="news-list">
+          <div class="news card reveal">
+            <ul class="news-list" tabindex="0" aria-label="News, newest first">
 {news}
-              </ul>
-            </div>
-            <div class="interests card reveal">
-              <h3>Research Interests</h3>
-              <div class="interest"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 5v14M17 5v14M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><div><b>Video understanding</b><span>Long-video QA, retrieval, and temporal reasoning.</span></div></div>
-              <div class="interest"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M2 13v2M22 13v2"/></svg></span><div><b>Agentic VLMs</b><span>Multi-agent workflows and prompt optimization.</span></div></div>
-              <div class="interest"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><div><b>Reliable VLMs</b><span>Post-training and inference-time reasoning.</span></div></div>
-            </div>
+            </ul>
           </div>
         </div>
       </section>
