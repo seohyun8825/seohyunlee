@@ -6,7 +6,7 @@ import html
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
-CSS_V, JS_V = 16, 2
+CSS_V, JS_V = 17, 2
 
 ICON = {
     'arXiv': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
@@ -260,10 +260,9 @@ def home():
           <div class="hero-grid">
             <div class="hero-copy">
               <h1 class="reveal">Seohyun Lee</h1>
-              <p class="role reveal"><span>Integrated M.S./Ph.D. Student at <a href="https://mlv.kaist.ac.kr/" target="_blank" rel="noopener">KAIST MLV Lab</a></span><span class="sep" aria-hidden="true">&middot;</span><span>Research Intern at <a href="https://www.navercloudcorp.com/" target="_blank" rel="noopener">NAVER Cloud</a></span></p>
               <div class="about reveal">
-                <p>I am an integrated M.S./Ph.D. student in the School of Computing at <strong class="org kaist">KAIST</strong>, advised by Prof.&nbsp;Hyunwoo&nbsp;J.&nbsp;Kim at the <a href="https://mlv.kaist.ac.kr/" target="_blank" rel="noopener">MLV&nbsp;Lab</a>. I am currently a research intern at <strong class="org naver">NAVER&nbsp;Cloud</strong>, where I am advised by <a href="https://taeoh-kim.github.io/" target="_blank" rel="noopener">Taeoh&nbsp;Kim</a>.</p>
-                <p>Previously, I interned at <a class="org lg" href="https://www.lgresearch.ai/" target="_blank" rel="noopener">LG&nbsp;AI&nbsp;Research</a> in the Vision Lab&rsquo;s Deep Document Understanding Squad and the EXAONE-VL Post-Training Team. I received my B.S. from <strong class="org ku">Korea&nbsp;University</strong> with a double major in International Studies and Computer Science, where I explored AGI and generative models through KUBIG, the Data Science &amp; AI society, under the guidance of Prof.&nbsp;Sungbin&nbsp;Lim.</p>
+                <p>I am an integrated M.S./Ph.D. student in the School of Computing at <strong>KAIST</strong>, advised by Prof.&nbsp;Hyunwoo&nbsp;J.&nbsp;Kim at the <a href="https://mlv.kaist.ac.kr/" target="_blank" rel="noopener">MLV&nbsp;Lab</a>. I am currently a research intern at <strong>NAVER&nbsp;Cloud</strong>, where I am advised by <a href="https://taeoh-kim.github.io/" target="_blank" rel="noopener">Taeoh&nbsp;Kim</a>.</p>
+                <p>Previously, I interned at <a href="https://www.lgresearch.ai/" target="_blank" rel="noopener">LG&nbsp;AI&nbsp;Research</a> in the Vision Lab&rsquo;s Deep Document Understanding Squad and the EXAONE-VL Post-Training Team. I received my B.S. from <strong>Korea&nbsp;University</strong> with a double major in International Studies and Computer Science, where I explored AGI and generative models through KUBIG, the Data Science &amp; AI society, under the guidance of Prof.&nbsp;Sungbin&nbsp;Lim.</p>
                 <p>My research interests lie in <span class="mk green">reliable vision-language models</span> for <span class="mk blue">video understanding</span>, <span class="mk violet">multimodal reasoning</span>, and <span class="mk amber">agentic interaction</span>. I am especially interested in <span class="mk green">post-training</span>, <span class="mk violet">inference-time reasoning</span>, and <span class="mk blue">multimodal retrieval</span> for enabling models to reason, verify, and adapt across multimodal environments.</p>
               </div>
               <div class="cta-row reveal">
