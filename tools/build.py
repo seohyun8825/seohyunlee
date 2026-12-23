@@ -69,16 +69,16 @@ GROUPS = [('pub', 'Publications'), ('review', 'Under Review'), ('talk', 'Technic
 
 
 NEWS = [
-    ('Dec 2026', 'paper', '<a href="https://arxiv.org/abs/2610.34722" target="_blank" rel="noopener">CEPO</a> was accepted to <b>ICLR 2027</b>.'),
-    ('Dec 2026', 'preprint', 'The <a href="https://arxiv.org/abs/2612.26190" target="_blank" rel="noopener">VideoFoundry</a> preprint is out on arXiv.'),
-    ('Nov 2026', 'paper', '<a href="https://mlv.kaist.ac.kr/VideoGPS/" target="_blank" rel="noopener">VideoGPS</a> was accepted to <b>AAAI 2027</b>.'),
-    ('Nov 2026', 'career', 'Started a research internship at <b>NAVER Cloud</b>.'),
-    ('Oct 2026', 'preprint', 'Preprints of <a href="https://arxiv.org/abs/2610.27911" target="_blank" rel="noopener">MMEnterprise-Bench</a> and <a href="https://arxiv.org/abs/2610.34722" target="_blank" rel="noopener">CEPO</a> are out on arXiv.'),
-    ('Sep 2026', 'paper', '<a href="https://arxiv.org/abs/2608.26684" target="_blank" rel="noopener">Reason in the Words You Speak</a> was accepted to <b>NeurIPS 2026</b>.'),
-    ('Jul 2026', 'paper', '<a href="https://mlvlab.github.io/VideoSearch-R1/" target="_blank" rel="noopener">VideoSearch-R1</a> was accepted to <b>ECCV 2026</b>.'),
-    ('Mar 2026', 'career', 'Started my master&rsquo;s at <b>KAIST</b>, in the MLV Lab.'),
-    ('Feb 2026', 'paper', '<a href="https://arxiv.org/abs/2603.24984" target="_blank" rel="noopener">MoE-GRPO</a> was accepted to <b>CVPR 2026</b>.'),
-    ('Oct 2025', 'award', '<a href="https://drsimon-rewrite.github.io/" target="_blank" rel="noopener">DR.SIMON</a> received the <b>Best Paper Award</b> at the MedAGI Workshop @ MICCAI 2025.'),
+    ('Dec 2026', 'paper', 'Our paper <a href="https://arxiv.org/abs/2610.34722" target="_blank" rel="noopener">CEPO</a> has been accepted to <b>ICLR 2027</b>!'),
+    ('Dec 2026', 'preprint', 'Our paper <a href="https://arxiv.org/abs/2612.26190" target="_blank" rel="noopener">VideoFoundry</a> is now available on arXiv.'),
+    ('Nov 2026', 'paper', 'Our paper <a href="https://mlv.kaist.ac.kr/VideoGPS/" target="_blank" rel="noopener">VideoGPS</a> has been accepted to <b>AAAI 2027</b>!'),
+    ('Nov 2026', 'career', 'I have started a research internship at <b>NAVER Cloud</b>!'),
+    ('Oct 2026', 'preprint', 'Two papers, <a href="https://arxiv.org/abs/2610.27911" target="_blank" rel="noopener">MMEnterprise-Bench</a> and <a href="https://arxiv.org/abs/2610.34722" target="_blank" rel="noopener">CEPO</a>, are now available on arXiv.'),
+    ('Sep 2026', 'paper', 'Our paper <a href="https://arxiv.org/abs/2608.26684" target="_blank" rel="noopener">Reason in the Words You Speak</a> has been accepted to <b>NeurIPS 2026</b>!'),
+    ('Jul 2026', 'paper', 'Our paper <a href="https://mlvlab.github.io/VideoSearch-R1/" target="_blank" rel="noopener">VideoSearch-R1</a> has been accepted to <b>ECCV 2026</b>!'),
+    ('Mar 2026', 'career', 'I have started my master&rsquo;s at <b>KAIST</b>, in the MLV Lab!'),
+    ('Feb 2026', 'paper', 'Our paper <a href="https://arxiv.org/abs/2603.24984" target="_blank" rel="noopener">MoE-GRPO</a> has been accepted to <b>CVPR 2026</b>!'),
+    ('Oct 2025', 'award', 'Our paper <a href="https://drsimon-rewrite.github.io/" target="_blank" rel="noopener">DR.SIMON</a> has received the <b>Best Paper Award</b> at the MedAGI Workshop @ MICCAI 2025!'),
 ]
 NEWS_TAG = {'paper': 'Accepted', 'preprint': 'Preprint', 'career': 'Career', 'award': 'Award'}
 
